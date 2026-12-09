@@ -45,8 +45,8 @@ CHECKSUM="$(swift package compute-checksum "$ZIP_PATH")"
 echo "==> checksum：$CHECKSUM"
 
 # 同步版本号与 checksum 到 Package.swift
-sed -i '' -E "s/^let version = \"[^\"]*\"/let version = \"$VERSION\"/" Package.swift
-sed -i '' -E "s/^let checksum = \"[^\"]*\"/let checksum = \"$CHECKSUM\"/" Package.swift
+sed -i '' -E "s#(releases/download/)[^/]+(/RTCSDK_IOS.xcframework.zip)#\1$VERSION\2#" Package.swift
+sed -i '' -E "s#(checksum: \")[^\"]*(\")#\1$CHECKSUM\2#" Package.swift
 echo "==> 已更新 Package.swift"
 
 cat <<EOF

@@ -14,8 +14,8 @@ ok()   { echo "  ✓ $*"; }
 echo "1) Package.swift"
 if [ -f Package.swift ]; then
   ok "存在"
-  MANIFEST_VERSION="$(sed -nE 's/^let version = "([^"]*)"/\1/p' Package.swift)"
-  MANIFEST_CHECKSUM="$(sed -nE 's/^let checksum = "([^"]*)"/\1/p' Package.swift)"
+  MANIFEST_VERSION="$(sed -nE 's#.*download/([^/]+)/RTCSDK_IOS\.xcframework\.zip.*#\1#p' Package.swift | head -1)"
+  MANIFEST_CHECKSUM="$(sed -nE 's#.*checksum: "([^"]*)".*#\1#p' Package.swift | head -1)"
   BIN_VERSION="$(plutil -extract CFBundleShortVersionString raw -o - Framework/RTCSDK_IOS.xcframework/ios-arm64/RTCSDK_IOS.framework/Info.plist 2>/dev/null)"
   [ "$MANIFEST_VERSION" = "$BIN_VERSION" ] && ok "版本号与 xcframework 一致：$BIN_VERSION" || fail "Package.swift 版本 $MANIFEST_VERSION ≠ xcframework $BIN_VERSION"
   echo "     release 下载地址：.../releases/download/$MANIFEST_VERSION/RTCSDK_IOS.xcframework.zip"
