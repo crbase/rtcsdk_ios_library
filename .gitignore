@@ -42,3 +42,17 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# macOS
+.DS_Store
+
+# SPM
+.swiftpm/
+.build/
+Package.resolved
+
+# SPM 发版产物：zip 只上传到 GitHub Release，不进仓库
+dist/
+
+# 内部文档：发版流程只留本地，不对外
+发版流程.md

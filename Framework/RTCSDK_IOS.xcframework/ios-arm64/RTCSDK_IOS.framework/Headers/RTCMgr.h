@@ -94,14 +94,35 @@ CRVSDK_EXPORT
 
 
 /********好友状态*********/
-// added by king 20171208
-- (void)getUserStatusRsp:(CRVIDEOSDK_ERR_DEF)sdkErr userStatus:(NSArray <UserStatus *> *)userStatus cookie:(NSString *)cookie;
 
+/**
+ 获取用户状态响应回调
+ @param sdkErr 错误码
+ @param userStatus 用户状态列表
+ @param cookie 用户自定义数据
+ */
+- (void)getUserStatusRsp:(CRVIDEOSDK_ERR_DEF)sdkErr userStatus:(NSArray<UserStatus *> *)userStatus cookie:(NSString *)cookie;
+
+/**
+ 用户状态变更通知
+ @param uStatus 用户状态信息
+ */
 - (void)notifyUserStatus:(UserStatus *)uStatus;
 
+/**
+ 开始状态推送响应回调
+ @param sdkErr 错误码
+ @param cookie 用户自定义数据
+ */
 - (void)startStatusPushRsp:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 停止状态推送响应回调
+ @param sdkErr 错误码
+ @param cookie 用户自定义数据
+ */
 - (void)stopStatusPushRsp:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
+
 
 /********会议*********/
 
@@ -120,15 +141,13 @@ CRVSDK_EXPORT
  */
 - (void)createMeetingFail:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
-- (void)destroyMeetingRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
-
 /**
  获取会议列表成功回调
  added by king 20170726
  @param meetList 会议列表
  @param cookie 用户自定义数据
  */
-- (void)getMeetingListSuccess:(NSArray <MeetInfo *> *)meetList cookie:(NSString *)cookie;
+- (void)getMeetingListSuccess:(NSArray<MeetInfo *> *)meetList cookie:(NSString *)cookie;
 
 
 /**
@@ -245,63 +264,203 @@ CRVSDK_EXPORT
 - (void)notifyCallHungup:(NSString *)callID usrExtDat:(NSString *)usrExtDat;
 
 /********第三方呼叫*********/
+
+/**
+ 呼叫第三方结果回调
+ @param inviteID 邀请标识码
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)callMorePartyRslt:(NSString *)inviteID sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
+
+/**
+ 取消呼叫第三方结果回调
+ @param inviteID 邀请标识码
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)cancelCallMorePartyRslt:(NSString *)inviteID sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
-// 呼叫状态通知
+
+/**
+ 呼叫状态通知
+ @param inviteID 邀请标识码
+ @param status 呼叫状态
+ */
 - (void)notifyCallMorePartyStatus:(NSString *)inviteID status:(CR_INVITE_STATUS)status;
 
 /********透明通道*********/
-// 发送信令结果
+
+/**
+ 发送信令结果回调
+ @param sendId 发送标识码
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)sendCmdRlst:(NSString *)sendId sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
-// 发送数据结果
+
+/**
+ 发送数据结果回调
+ @param sendId 发送标识码
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)sendBufferRlst:(NSString *)sendId sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
-// 发送文件结果
+
+/**
+ 发送文件结果回调
+ @param sendId 发送标识码
+ @param fileName 文件名
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)sendFileRlst:(NSString *)sendId fileName:(NSString *)fileName sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
-// 发送数据进度(文件和数据共用)
+
+/**
+ 发送数据进度回调（文件和数据共用）
+ @param sendId 发送标识码
+ @param sendedLen 已发送长度
+ @param totalLen 总长度
+ @param cookie 用户自定义数据
+ */
 - (void)sendProgress:(NSString *)sendId sendedLen:(int)sendedLen totalLen:(int)totalLen cookie:(NSString *)cookie;
-// 取消发送数据结果
+
+/**
+ 取消发送数据结果回调
+ @param sendId 发送标识码
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)cancelSendRlst:(NSString *)sendId sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
-// 接收信令
+
+/**
+ 接收信令通知
+ @param sendId 发送标识码
+ @param sourceUserId 源用户ID
+ @param data 信令数据
+ */
 - (void)notifyCmdData:(NSString *)sendId sourceUserId:(NSString *)sourceUserId data:(NSString *)data;
-// 接收数据
+
+/**
+ 接收数据通知
+ @param sendId 发送标识码
+ @param sourceUserId 源用户ID
+ @param data 数据内容
+ */
 - (void)notifyBufferData:(NSString *)sendId sourceUserId:(NSString *)sourceUserId data:(NSString *)data;
-// 接收文件
+
+/**
+ 接收文件通知
+ @param sendId 发送标识码
+ @param sourceUserId 源用户ID
+ @param tmpFile 临时文件路径
+ @param orgFileName 原始文件名
+ */
 - (void)notifyFileData:(NSString *)sendId sourceUserId:(NSString *)sourceUserId tmpFile:(NSString *)tmpFile orgFileName:(NSString *)orgFileName;
-// 取消数据发送
+
+/**
+ 取消数据发送通知
+ @param sendId 发送标识码
+ */
 - (void)notifyCancelSend:(NSString *)sendId;
 
-//邀请
+/********邀请功能*********/
+
+/**
+ 邀请成功回调
+ @param inviteID 邀请标识码
+ @param cookie 用户自定义数据
+ */
 - (void)inviteSuccess:(NSString *)inviteID cookie:(NSString *)cookie;
 
+/**
+ 邀请失败回调
+ @param inviteID 邀请标识码
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)inviteFail:(NSString *)inviteID sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 取消邀请成功回调
+ @param inviteID 邀请标识码
+ @param cookie 用户自定义数据
+ */
 - (void)cancelInviteSuccess:(NSString *)inviteID cookie:(NSString *)cookie;
 
+/**
+ 取消邀请失败回调
+ @param inviteID 邀请标识码
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)cancelInviteFail:(NSString *)inviteID sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 接受邀请成功回调
+ @param inviteID 邀请标识码
+ @param cookie 用户自定义数据
+ */
 - (void)acceptInviteSuccess:(NSString *)inviteID cookie:(NSString *)cookie;
 
+/**
+ 接受邀请失败回调
+ @param inviteID 邀请标识码
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)acceptInviteFail:(NSString *)inviteID sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 拒绝邀请成功回调
+ @param inviteID 邀请标识码
+ @param cookie 用户自定义数据
+ */
 - (void)rejectInviteSuccess:(NSString *)inviteID cookie:(NSString *)cookie;
 
+/**
+ 拒绝邀请失败回调
+ @param inviteID 邀请标识码
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)rejectInviteFail:(NSString *)inviteID sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
-- (void)notifyInviteIn:(NSString *)inviteID  inviterUsrID:(NSString*)inviterUsrID usrExtDat:(NSString *)usrExtDat;
+/**
+ 收到邀请通知
+ @param inviteID 邀请标识码
+ @param inviterUsrID 邀请者用户ID
+ @param usrExtDat 用户扩展数据
+ */
+- (void)notifyInviteIn:(NSString *)inviteID inviterUsrID:(NSString *)inviterUsrID usrExtDat:(NSString *)usrExtDat;
 
+/**
+ 邀请被接受通知
+ @param inviteID 邀请标识码
+ @param usrExtDat 用户扩展数据
+ */
 - (void)notifyInviteAccepted:(NSString *)inviteID usrExtDat:(NSString *)usrExtDat;
 
+/**
+ 邀请被拒绝通知
+ @param inviteID 邀请标识码
+ @param reason 拒绝原因
+ @param usrExtDat 用户扩展数据
+ */
 - (void)notifyInviteRejected:(NSString *)inviteID reason:(CRVIDEOSDK_ERR_DEF)reason usrExtDat:(NSString *)usrExtDat;
 
+/**
+ 邀请被取消通知
+ @param inviteID 邀请标识码
+ @param reason 取消原因
+ @param usrExtDat 用户扩展数据
+ */
 - (void)notifyInviteCanceled:(NSString *)inviteID reason:(CRVIDEOSDK_ERR_DEF)reason usrExtDat:(NSString *)usrExtDat;
 
-/********企业网盘回调通知*********/
-//- (void)notifyGetCompDiskSummary:(DiskSummary*)staRs;
-//- (void)notifyGetCompDiskFileList:(NSMutableArray<FileInfo*>*)list;
-//- (void)notifyCompDiskFileDeleteRslt:(NSString*)fileID isSucceed:(bool)isSucceed;
-//- (void)notifyCompDiskTransforProgress:(NSString*)fileID percent:(int)percent isUpload:(bool)isUpload;
-/********token鉴权回调通知*********/
+/**
+ Token即将超时通知
+ */
 - (void)notifyTokenNearTimeout;
+
 @end
 
 CRVSDK_EXPORT
@@ -352,27 +511,24 @@ CRVSDK_EXPORT
 /**
  token登录鉴权
  @param token token
- @param nickName 昵称
- @param userID 用户ID
  @param userAuthCode 用户鉴权码
  @param cookie 用户自定义数据
  */
-- (void)loginByToken:(NSString*)token userID:(NSString*)userID userAuthCode:(NSString*)userAuthCode cookie:(NSString *)cookie;
+- (void)loginByToken:(NSString *)token userAuthCode:(NSString *)userAuthCode cookie:(NSString *)cookie;
 
 /**
 @param appID 账号
 @param md5_appSecret 密码
-@param nickName 昵称
 @param userID 用户ID
 @param userAuthCode 用户鉴权码
 @param cookie 用户自定义数据
 */
-- (void)login:(NSString*)appID appSecret:(NSString*)md5_appSecret userID:(NSString*)userID userAuthCode:(NSString*)userAuthCode cookie:(NSString *)cookie;
+- (void)login:(NSString *)appID appSecret:(NSString *)md5_appSecret userID:(NSString *)userID userAuthCode:(NSString *)userAuthCode cookie:(NSString *)cookie;
 /**
 更新token
 @param token token
 */
-- (void)updateToken:(NSString*)token;
+- (void)updateToken:(NSString *)token;
 
 
 /**
@@ -383,7 +539,7 @@ CRVSDK_EXPORT
 
 //第三方鉴权错误原因获取
 - (int)getUserAuthErrCode;
-- (NSString*)getUserAuthErrDesc;
+- (NSString *)getUserAuthErrDesc;
 
 
 /********免打扰*********/
@@ -405,13 +561,32 @@ CRVSDK_EXPORT
 - (void)setDNDStatus:(int)DNDStatus cookie:(NSString *)cookie;
 
 /********好友状态*********/
-// added by king 20171208
-// 获取好友状态
+
+/**
+ 获取所有好友状态
+ @param cookie 用户自定义数据
+ */
 - (void)getUserStatus:(NSString *)cookie;
+
+/**
+ 获取指定用户的状态
+ @param userID 用户ID
+ @param cookie 用户自定义数据
+ */
 - (void)getUserStatus:(NSString *)userID cookie:(NSString *)cookie;
-// 开始好友状态监听
+
+
+/**
+ 开始好友状态监听
+ @param cookie 用户自定义数据
+ */
 - (void)startUserStatusNotify:(NSString *)cookie;
-// 停止好友状态监听
+
+
+/**
+ 停止好友状态监听
+ @param cookie 用户自定义数据
+ */
 - (void)stopUserStatusNotify:(NSString *)cookie;
 
 /********会议*********/
@@ -442,13 +617,6 @@ CRVSDK_EXPORT
  @param cookie 用户自定义数据
 */
 - (void)createMeeting:(NSString *)cookie;
-
-/**
- 销毁房间
- @param meetID 会议ID
- @param cookie 用户自定义数据
- */
-- (void)destroyMeeting:(int)meetID cookie:(NSString *)cookie;
 
 /**
  获取会议列表
@@ -491,7 +659,7 @@ CRVSDK_EXPORT
  @param cookie 用户自定义数据
  @return 呼叫标识码
  */
-- (NSString *)callByMeetingID:(NSString *)calledUserID meetInfo:(MeetInfo *)meetInfo usrExtDat:(NSString *)usrExtDat cookie:(NSString*)cookie;
+- (NSString *)callByMeetingID:(NSString *)calledUserID meetInfo:(MeetInfo *)meetInfo usrExtDat:(NSString *)usrExtDat cookie:(NSString *)cookie;
 
 
 /**
@@ -571,45 +739,152 @@ CRVSDK_EXPORT
  */
 - (void)hangupCall:(NSString *)callID usrExtDat:(NSString *)usrExtDat cookie:(NSString *)cookie;
 
-// 呼叫第三方
+/**
+ 呼叫第三方
+ @param calledID 被叫方标识码
+ @param meetInfo 会议信息
+ @param usrExtDat 用户附带数据
+ @param cookie 用户自定义数据
+ @return 邀请标识码
+ */
 - (NSString *)callMoreParty:(NSString *)calledID
                    meetInfo:(MeetInfo *)meetInfo
                   usrExtDat:(NSString *)usrExtDat
                      cookie:(NSString *)cookie;
-// 取消呼叫第三方
+
+/**
+ 取消呼叫第三方
+ @param inviteID 邀请标识码
+ @param usrExtDat 用户附带数据
+ @param cookie 用户自定义数据
+ */
 - (void)cancelCallMoreParty:(NSString *)inviteID usrExtDat:(NSString *)usrExtDat cookie:(NSString *)cookie;
 
 /********透明通道*********/
+
+/**
+ 发送命令（透传）
+ @param targetUserId 目标用户ID
+ @param data 命令数据
+ @return 发送标识码
+ */
 - (NSString *)sendCmd:(NSString *)targetUserId data:(NSString *)data;
+
+/**
+ 发送命令（透传）
+ @param targetUserId 目标用户ID
+ @param data 命令数据
+ @param cookie 用户自定义数据
+ @return 发送标识码
+ */
 - (NSString *)sendCmd:(NSString *)targetUserId data:(NSString *)data cookie:(NSString *)cookie;
 
+/**
+ 发送缓冲区数据
+ @param targetUserId 目标用户ID
+ @param data 缓冲区数据
+ @return 发送标识码
+ */
 - (NSString *)sendBuffer:(NSString *)targetUserId data:(NSString *)data;
+
+/**
+ 发送缓冲区数据
+ @param targetUserId 目标用户ID
+ @param data 缓冲区数据
+ @param cookie 用户自定义数据
+ @return 发送标识码
+ */
 - (NSString *)sendBuffer:(NSString *)targetUserId data:(NSString *)data cookie:(NSString *)cookie;
 
+/**
+ 发送文件
+ @param targetUserId 目标用户ID
+ @param fileName 文件名
+ @return 发送标识码
+ */
 - (NSString *)sendFile:(NSString *)targetUserId fileName:(NSString *)fileName;
+
+/**
+ 发送文件
+ @param targetUserId 目标用户ID
+ @param fileName 文件名
+ @param cookie 用户自定义数据
+ @return 发送标识码
+ */
 - (NSString *)sendFile:(NSString *)targetUserId fileName:(NSString *)fileName cookie:(NSString *)cookie;
+
+/**
+ 取消发送
+ @param sendId 发送标识码
+ */
 - (void)cancelSend:(NSString *)sendId;
 
 /********视频打点相关*********/
-- (void)setMarkText:(NSString*)videoFilePathName timestamp:(int)timestamp markText:(NSString*)markText;
 
-// 移除打点信息
-  - (void)removeMarkText:(NSString*)videoFilePathName timestamp:(int)timestamp;
+/**
+ 设置打点文本
+ @param videoFilePathName 视频文件路径名
+ @param timestamp 时间戳
+ @param markText 打点文本内容
+ */
+- (void)setMarkText:(NSString *)videoFilePathName timestamp:(int)timestamp markText:(NSString *)markText;
 
-// 获取所有打点信息
-- (NSString*)getAllMarks:(NSString*)videoFilePathName;
+/**
+ 移除打点信息
+ @param videoFilePathName 视频文件路径名
+ @param timestamp 时间戳
+ */
+- (void)removeMarkText:(NSString *)videoFilePathName timestamp:(int)timestamp;
 
-// 获取打点文件的绝对文件路径名
-- (NSString*)getMarkFile:(NSString*)videoFilePathName;
+/**
+ 获取所有打点信息
+ @param videoFilePathName 视频文件路径名
+ @return 所有打点信息
+ */
+- (NSString *)getAllMarks:(NSString *)videoFilePathName;
+
+/**
+ 获取打点文件的绝对文件路径名
+ @param videoFilePathName 视频文件路径名
+ @return 打点文件的绝对路径
+ */
+- (NSString *)getMarkFile:(NSString *)videoFilePathName;
 
 #pragma mark ----------------------------------------------- 邀请功能
-- (NSString*)invite:(NSString*)invitedUserID usrExtDat:(NSString*)usrExtDat cookie:(NSString*)cookie;
 
-- (void)acceptInvite:(NSString*)inviteID usrExtDat:(NSString*)usrExtDat cookie:(NSString*)cookie;
+/**
+ 发起邀请
+ @param invitedUserID 被邀请用户ID
+ @param usrExtDat 用户附带数据
+ @param cookie 用户自定义数据
+ @return 邀请标识码
+ */
+- (NSString *)invite:(NSString *)invitedUserID usrExtDat:(NSString *)usrExtDat cookie:(NSString *)cookie;
 
-- (void)rejectInvite:(NSString*)inviteID usrExtDat:(NSString*)usrExtDat cookie:(NSString*)cookie;
+/**
+ 接受邀请
+ @param inviteID 邀请标识码
+ @param usrExtDat 用户附带数据
+ @param cookie 用户自定义数据
+ */
+- (void)acceptInvite:(NSString *)inviteID usrExtDat:(NSString *)usrExtDat cookie:(NSString *)cookie;
 
-- (void)cancelInvite:(NSString*)inviteID usrExtDat:(NSString*)usrExtDat cookie:(NSString*)cookie;
+/**
+ 拒绝邀请
+ @param inviteID 邀请标识码
+ @param usrExtDat 用户附带数据
+ @param cookie 用户自定义数据
+ */
+- (void)rejectInvite:(NSString *)inviteID usrExtDat:(NSString *)usrExtDat cookie:(NSString *)cookie;
+
+/**
+ 取消邀请
+ @param inviteID 邀请标识码
+ @param usrExtDat 用户附带数据
+ @param cookie 用户自定义数据
+ */
+- (void)cancelInvite:(NSString *)inviteID usrExtDat:(NSString *)usrExtDat cookie:(NSString *)cookie;
+
 @end
 
 #endif  // __RTCMGR_H__

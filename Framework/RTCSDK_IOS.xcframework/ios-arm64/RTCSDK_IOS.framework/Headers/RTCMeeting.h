@@ -7,87 +7,83 @@
 #include <RTCSDK_IOS/RTCSDK_Def.h>
 #import <RTCSDK_IOS/RTCCommonType.h>
 
-
+NS_ASSUME_NONNULL_BEGIN
 /* 会议成员信息 */
 CRVSDK_EXPORT
 @interface MemberInfo : NSObject
-
-@property (nonatomic, copy) NSString *userId; // 用户ID
-@property (nonatomic, copy) NSString *nickName; // 昵称
-@property (nonatomic, assign) int audioStatus; // 音频状态
-@property (nonatomic, assign) int videoStatus; // 视频状态
+@property(nonatomic, copy) NSString *userId;   // 用户ID
+@property(nonatomic, copy) NSString *nickName; // 昵称
+@property(nonatomic, assign) int audioStatus;  // 音频状态
+@property(nonatomic, assign) int videoStatus;  // 视频状态
 @end
 
 /* 会议属性 */
 CRVSDK_EXPORT
 @interface MeetingAttr : NSObject
-@property (nonatomic, copy) NSString *value; // 属性值
-@property (nonatomic, copy) NSString *lastModifyUserID; // 最后修改者
-@property (nonatomic, assign) int lastModifyTs;  //最后的修改时间，1970-1-1 0:00:00以来的秒数|
+@property(nonatomic, copy) NSString *value;            // 属性值
+@property(nonatomic, copy) NSString *lastModifyUserID; // 最后修改者
+@property(nonatomic, assign) int lastModifyTs;         // 最后的修改时间，1970-1-1 0:00:00以来的秒数|
 @end
 
-typedef NSMutableDictionary<NSString*, MeetingAttr*> MeetingAttrs;
-typedef NSMutableDictionary<NSString*, MeetingAttrs*> UsrMeetingAttrs;
-
+typedef NSMutableDictionary<NSString *, MeetingAttr *> MeetingAttrs;
+typedef NSMutableDictionary<NSString *, MeetingAttrs *> UsrMeetingAttrs;
 
 /* 音频配置信息 */
 CRVSDK_EXPORT
 @interface AudioCfg : NSObject
-
-@property (nonatomic, copy) NSString *micDevID; // 麦克风设备(空代表默认设备)
-@property (nonatomic, copy) NSString *spkDevID; // 喇叭设备(空代表默认设备)
-@property (nonatomic, assign) int agc; // 是否开启声音增益，0：不开启；1：开启(默认值)
-@property (nonatomic, assign) int ans; // 是否开启降噪，0：不开启；1：开启（默认值）
-@property (nonatomic, assign) int aec; // 是否开启回声消除，0：不开启；1：开启（默认值）
-@property (nonatomic, assign) BOOL echoSuppression;
-@property (nonatomic, assign) BOOL echoCancelDelay; 
-
+@property(nonatomic, assign) int agc;          // 是否开启声音增益，0：不开启；1：开启(默认值)
+@property(nonatomic, assign) int ans;          // 是否开启降噪，0：不开启；1：开启（默认值）
+@property(nonatomic, assign) int aec;          // 是否开启回声消除，0：不开启；1：开启（默认值）
+@property(nonatomic, assign) BOOL echoSuppression;
+@property(nonatomic, assign) BOOL echoCancelDelay;
 @end
 
 /*
 音频订阅模式
 */
-typedef enum {
-    ASM_MIXED,            //整个会议的混音流
-    ASM_SEPARATE,        //每个人的独立流
+typedef enum
+{
+    ASM_MIXED,    // 整个会议的混音流
+    ASM_SEPARATE, // 每个人的独立流
 } ASUBSCRIB_MODE;
 
 /*
 音频订阅名单类型
 */
-typedef enum {
-    ASLT_INCLUDE,        //白名单
-    ASLT_EXCLUDE,        //黑名单
+typedef enum
+{
+    ASLT_INCLUDE, // 白名单
+    ASLT_EXCLUDE, // 黑名单
 } ASUBSCRIB_LISTTYPE;
 
 /*
 音频格式
 */
-typedef enum {
-    AFMT_INVALID = -1,    //无效格式
-    AFMT_PCM16BIT = 0,    //pcm 16bit
-    AFMT_PCM8BIT          //pcm 8bit
+typedef enum
+{
+    AFMT_INVALID = -1, // 无效格式
+    AFMT_PCM16BIT = 0, // pcm 16bit
+    AFMT_PCM8BIT       // pcm 8bit
 } AUDIO_FORMAT;
 
 /*
 声道布局
 */
-typedef enum {
-    ACHL_MONO = 1,        //单声道
-    ACHL_STEREO = 3       //左右双声道
+typedef enum
+{
+    ACHL_MONO = 1,  // 单声道
+    ACHL_STEREO = 3 // 左右双声道
 } AUDIO_CHLAYOUT;
 
 /* 音频数据信息 */
 CRVSDK_EXPORT
 @interface AudioFrame : NSObject
-{
-    @public uint8_t* data; //音频数据
-}
-@property (nonatomic, assign) AUDIO_FORMAT format; //音频格式
-@property (nonatomic, assign) int sampleRate;  //采样率
-@property (nonatomic, assign) AUDIO_CHLAYOUT chLayout; //声道布局
-@property (nonatomic, assign) NSTimeInterval timestamp; //时间戳（ms)
-@property (nonatomic, assign) int datLen; //音频数据长度
+@property(nonatomic, assign) AUDIO_FORMAT format;     // 音频格式
+@property(nonatomic, assign) int sampleRate;          // 采样率
+@property(nonatomic, assign) AUDIO_CHLAYOUT chLayout; // 声道布局
+@property(nonatomic, assign) uint64_t timestamp;      // 时间戳（ms)
+@property(nonatomic, assign) uint8_t *data;           // 音频数据 borrowed buffer
+@property(nonatomic, assign) int datLen;              // 音频数据长度
 @end
 
 /* 麦克风状态 */
@@ -96,117 +92,112 @@ typedef enum
 {
     AUNKNOWN = 0,
     ANULL,
-    ACLOSE, // 关闭
-    AOPEN, // 打开
+    ACLOSE,   // 关闭
+    AOPEN,    // 打开
     AOPENING, // 请求开麦中
 } AUDIO_STATUS;
 
 CRVSDK_EXPORT
 @interface UsrVideoId : NSObject
 
-@property (nonatomic, copy) NSString *userId; // 用户ID
-@property (nonatomic, assign) short videoID; // 摄像头ID
+@property(nonatomic, copy) NSString *userId; // 用户ID
+@property(nonatomic, assign) short videoID;  // 摄像头ID
 
 @end
 
 CRVSDK_EXPORT
 @interface UsrVideoInfo : UsrVideoId
 
-@property (nonatomic, copy) NSString *devID; // 设备id
-@property (nonatomic, copy) NSString *videoName; // 设备名称
-@property (nonatomic, assign) BOOL isDisabled;        //是否被禁用
-@property (nonatomic, assign) BOOL isIPCamera;        //是否为网络摄像头
-@property (nonatomic, assign) BOOL isCustomCamera;    //是否为自定义摄像头
-@property (nonatomic, assign) BOOL isScreenCamera;    //是否为桌面摄像头
-@property (nonatomic, assign) BOOL isFrontCam;        //是否为前置摄像头
+@property(nonatomic, copy) NSString *devID;       // 设备id
+@property(nonatomic, copy) NSString *videoName;   // 设备名称
+@property(nonatomic, assign) CGSize maxSize;   // 设备最大尺寸
+@property(nonatomic, assign) BOOL isIPCamera;     // 是否为网络摄像头
+@property(nonatomic, assign) BOOL isCustomCamera; // 是否为自定义摄像头
+@property(nonatomic, assign) BOOL isScreenCamera; // 是否为桌面摄像头
+@property(nonatomic, assign) BOOL isFrontCam;     // 是否为前置摄像头
 @end
-
 
 typedef enum
 {
     VSIZE_SZ_128 = 0, // 224*128,缺省:72kbps
-    VSIZE_SZ_160, // 288*160,缺省:100kbps
-    VSIZE_SZ_192, // 336*192,缺省:150kbps
-    VSIZE_SZ_256, // 448*256,缺省:200kbps
-    VSIZE_SZ_288, // 512*288,缺省:250kbps
-    VSIZE_SZ_320, // 576*320,缺省:300kbps
-    VSIZE_SZ_360, // 640*360,缺省:350kbps
-    VSIZE_SZ_400, // 720*400,缺省:420kbps
-    VSIZE_SZ_480, // 848*480,缺省:500kbps
-    VSIZE_SZ_576, // 1024*576,缺省:650kbps
-    VSIZE_SZ_720, // 1280*720,缺省:1mbps
-    VSIZE_SZ_1080, // 1920*1080,缺省:2mbps
+    VSIZE_SZ_160,     // 288*160,缺省:100kbps
+    VSIZE_SZ_192,     // 336*192,缺省:150kbps
+    VSIZE_SZ_256,     // 448*256,缺省:200kbps
+    VSIZE_SZ_288,     // 512*288,缺省:250kbps
+    VSIZE_SZ_320,     // 576*320,缺省:300kbps
+    VSIZE_SZ_360,     // 640*360,缺省:350kbps
+    VSIZE_SZ_400,     // 720*400,缺省:420kbps
+    VSIZE_SZ_480,     // 848*480,缺省:500kbps
+    VSIZE_SZ_576,     // 1024*576,缺省:650kbps
+    VSIZE_SZ_720,     // 1280*720,缺省:1mbps
+    VSIZE_SZ_1080,    // 1920*1080,缺省:2mbps
 } VIDEO_SIZE_TYPE;
 
 /* 视频格式 */
 
 typedef enum
 {
-    VFMT_UNKNOW  = -1,   // 未知格式
-    VFMT_YUV420P = 0,    // yuv420p, 3个平面数据(ColorSapce:BT601, ColorRang:limited range)
-    VFMT_ARGB32,         // rgb32, 1个平面数据，0xAARRGGBB
-    VFMT_RGBA32,         // rgb32, 1个平面数据，0xRRGGBBAA
-    VFMT_H264,           // h264裸数据，1个平面数据
-    VFMT_OESTEXTURE,     // oes纹理
-    VFMT_NV21    = 5,    // nv21, 2个平面数据(ColorSapce:BT601, ColorRang:limited range)
-    VFMT_NV12    = 6,    // nv12, 2个平面数据(ColorSapce:BT601, ColorRang:limited range)
-    VFMT_0RGB    = 7,    // rgb32, 1个平面数据，0xXXRRGGBB(忽略alpha通道)
-    VFMT_RGB0,           // rgb32, 1个平面数据，0xRRGGBBXX(忽略alpha通道)
-    VFMT_BGR0,           // rgb32, 1个平面数据，0xBBGGRRXX(忽略alpha通道)
-    VFMT_0BGR    = 10,   // rgb32, 1个平面数据，0xxxBBGGRR(忽略alpha通道)
-    VFMT_BGRA,           // rgb32, 1个平面数据，0xBBGGRRAA
-    VFMT_ABGR,           // rgb32, 1个平面数据，0xAABBGGRR
+    VFMT_UNKNOW = -1, // 未知格式
+    VFMT_YUV420P = 0, // yuv420p, 3个平面数据(ColorSapce:BT601, ColorRang:limited range)
+    VFMT_ARGB32,      // rgb32, 1个平面数据，0xAARRGGBB
+    VFMT_RGBA32,      // rgb32, 1个平面数据，0xRRGGBBAA
+    VFMT_H264,        // h264裸数据，1个平面数据
+    VFMT_OESTEXTURE,  // oes纹理
+    VFMT_NV21 = 5,    // nv21, 2个平面数据(ColorSapce:BT601, ColorRang:limited range)
+    VFMT_NV12 = 6,    // nv12, 2个平面数据(ColorSapce:BT601, ColorRang:limited range)
+    VFMT_0RGB = 7,    // rgb32, 1个平面数据，0xXXRRGGBB(忽略alpha通道)
+    VFMT_RGB0,        // rgb32, 1个平面数据，0xRRGGBBXX(忽略alpha通道)
+    VFMT_BGR0,        // rgb32, 1个平面数据，0xBBGGRRXX(忽略alpha通道)
+    VFMT_0BGR = 10,   // rgb32, 1个平面数据，0xxxBBGGRR(忽略alpha通道)
+    VFMT_BGRA,        // rgb32, 1个平面数据，0xBBGGRRAA
+    VFMT_ABGR,        // rgb32, 1个平面数据，0xAABBGGRR
 } VIDEO_FORMAT;
 
 // added by king 20170906
 
-typedef NS_ENUM(NSInteger, VIDEO_WHRATE_TYPE)
-{
+typedef NS_ENUM(NSInteger, VIDEO_WHRATE_TYPE) {
     WHRATE_16_9 = 0, // default w:d = 16:9
-    WHRATE_4_3, // w:d = 4:3
-    WHRATE_1_1 // w:d = 1:1
+    WHRATE_4_3,      // w:d = 4:3
+    WHRATE_1_1       // w:d = 1:1
 };
 
 /* 图像信息 */
 CRVSDK_EXPORT
 @interface VideoFrame : NSObject
-@property (nonatomic, strong) NSData* picData;
-@property (nonatomic, assign) int camShowNo; // 摄像头显示序号(0开始编号)
-@property (nonatomic, assign) VIDEO_FORMAT fmt;	// 图像格式
-@property (nonatomic, assign) int datLength; // 图像大小
-@property (nonatomic, assign) int frameWidth; // 图像大小
-@property (nonatomic, assign) int frameHeight;
-@property (nonatomic, assign) unsigned long long frmTime;
-
+@property(nonatomic, strong) NSData *picData;
+@property(nonatomic, assign) int camShowNo;    // 摄像头显示序号(0开始编号)
+@property(nonatomic, assign) VIDEO_FORMAT fmt; // 图像格式
+@property(nonatomic, assign) int datLength;    // 图像大小
+@property(nonatomic, assign) int frameWidth;   // 图像大小
+@property(nonatomic, assign) int frameHeight;
+@property(nonatomic, assign) unsigned long long frmTime;
 @end
 
 /* 视频配置信息 */
 CRVSDK_EXPORT
 @interface VideoCfg : NSObject
-@property (nonatomic, assign) CGSize size; // 视频尺寸
-@property (nonatomic, assign) int fps; // 视频帧率(5~30)
-@property (nonatomic, assign) int maxbps; // 视频码率
-@property (nonatomic, assign) int minQuality; // 质量范围_最小
-@property (nonatomic, assign) int maxQuality; // 质量范围_最大(质量最差)
+@property(nonatomic, assign) CGSize size;    // 视频尺寸
+@property(nonatomic, assign) int fps;        // 视频帧率(5~30)
+@property(nonatomic, assign) int maxbps;     // 视频码率
+@property(nonatomic, assign) int minQuality; // 质量范围_最小
+@property(nonatomic, assign) int maxQuality; // 质量范围_最大(质量最差)
 @end
 
 CRVSDK_EXPORT
 @interface VideoEffects : NSObject
-@property (nonatomic, assign) CGSize size; // 视频尺寸
-@property (nonatomic, assign) BOOL denoise; // 视频降噪
-@property (nonatomic, assign) BOOL upsideDown; // 视频上下翻转
-@property (nonatomic, assign) int degree; // 视频旋转
-@property (nonatomic, assign) int mirror; // 视频左右镜像
+@property(nonatomic, assign) BOOL denoise;    // 视频降噪
+@property(nonatomic, assign) BOOL mirror;      // 视频左右镜像
+@property(nonatomic, assign) BOOL upsideDown; // 视频上下翻转
+@property(nonatomic, assign) BOOL deinterlace;      // 反纠错
+@property(nonatomic, assign) int degree;      // 视频旋转
 @end
-
 
 CRVSDK_EXPORT
 @interface CamAttribute : NSObject
-@property (nonatomic, assign) bool disabled; // 视频帧率(5~30)
-@property (nonatomic, strong) VideoCfg*  quality1_cfg;
-@property (nonatomic, strong) VideoCfg*  quality2_cfg;
+@property(nonatomic, strong) VideoEffects *effects;
+@property(nonatomic, strong) VideoCfg *quality1_cfg;
+@property(nonatomic, strong) VideoCfg *quality2_cfg;
 @end
-
 
 /* 摄像头状态 */
 
@@ -214,28 +205,25 @@ typedef enum
 {
     VUNKNOWN = 0,
     VNULL,
-    VCLOSE, // 关闭
-    VOPEN, // 打开
+    VCLOSE,  // 关闭
+    VOPEN,   // 打开
     VOPENING // 请求开摄像头中
 } VIDEO_STATUS;
 
 /**********屏幕共享**********/
 CRVSDK_EXPORT
 @interface ScreenShareCfg : NSObject
-@property (nonatomic, assign) int maxFPS;                //最大帧率(缺省8)
-@property (nonatomic, assign) int maxKbps;            //最大码率(缺省800kbps)
+@property(nonatomic, assign) int maxFPS;  // 最大帧率(缺省8)
+@property(nonatomic, assign) int maxKbps; // 最大码率(缺省800kbps)
 @end
 
 /* 屏幕共享图像信息 */
 CRVSDK_EXPORT
 @interface ScreenShareImg : NSObject
-{
-@public void *rgbDat; // 图像数据
-}
-
-@property (nonatomic, assign) int datLength; // 图像大小
-@property (nonatomic, assign) int rgbWidth; // 宽
-@property (nonatomic, assign) int rgbHeight; // 高
+@property (nonatomic, copy) NSData *picData;
+@property(nonatomic, assign) int datLength; // 图像大小
+@property(nonatomic, assign) int rgbWidth;  // 宽
+@property(nonatomic, assign) int rgbHeight; // 高
 
 @end
 
@@ -243,14 +231,14 @@ CRVSDK_EXPORT
 CRVSDK_EXPORT
 @interface MarkData : NSObject
 
-@property (nonatomic, copy) NSString* userid; // ID
-@property (nonatomic, copy) NSString* markid; // SN
-@property (nonatomic, assign) int type; // 画笔颜色
-@property (nonatomic, copy) NSArray<NSNumber *> *mousePosSeq;
+@property(nonatomic, copy) NSString *userid; // ID
+@property(nonatomic, copy) NSString *markid; // SN
+@property(nonatomic, assign) int type;       // 画笔颜色
+@property(nonatomic, copy) NSArray<NSNumber *> *mousePosSeq;
 
 @end
 
-//WhiteBoardV2Interface.h
+// WhiteBoardV2Interface.h
 typedef enum
 {
     WBV2_WHITE,
@@ -264,25 +252,26 @@ typedef enum
     WBIT_PPT
 } WBIMGTYPE_V2;
 
-typedef  enum {
-    CLPageModeFullPage, // 单页模式，存在多页时翻页时整页翻
-    CLPageModeMutilPage,  // 连页模式，存在多页时翻页时滑动翻
-}CLPageMode;
+typedef enum
+{
+    CLPageModeFullPage,  // 单页模式，存在多页时翻页时整页翻
+    CLPageModeMutilPage, // 连页模式，存在多页时翻页时滑动翻
+} CLPageMode;
 
 CRVSDK_EXPORT
 @interface BoardInfo : NSObject
-@property (nonatomic, copy) NSString *              boardID;         // 唯一序号
-@property (nonatomic, copy) NSString *              owner;           // 白板创建者
-@property (nonatomic, assign) WBTYPE_V2             wType;           // 白板类型（WBTYPE_V2）
-@property (nonatomic, assign) WBIMGTYPE_V2          imgType;         // 文档背景类型（WBIMGTYPE_V2）
-@property (nonatomic, assign) int                   width;           // 白板宽度
-@property (nonatomic, assign) int                   height;          // 白板高度
-@property (nonatomic, assign) int                   pageCount;       // 总页数
-@property (nonatomic, assign) float                 xPos;            // 视图左上角x位置（0~1.0）
-@property (nonatomic, assign) float                 yPos;            // 视图左上角y位置（0~1.0）
-@property (nonatomic, assign) int                   scale;           // 白板缩放,取值1-200
-@property (nonatomic, copy) NSString *              extInfo;         // 白板自定义扩展信息
-@property (nonatomic, strong) NSMutableDictionary * extProperty;     // 白板结构体扩展预留
+@property(nonatomic, copy) NSString *boardID;                  // 唯一序号
+@property(nonatomic, copy) NSString *owner;                    // 白板创建者
+@property(nonatomic, assign) WBTYPE_V2 wType;                  // 白板类型（WBTYPE_V2）
+@property(nonatomic, assign) WBIMGTYPE_V2 imgType;             // 文档背景类型（WBIMGTYPE_V2）
+@property(nonatomic, assign) int width;                        // 白板宽度
+@property(nonatomic, assign) int height;                       // 白板高度
+@property(nonatomic, assign) int pageCount;                    // 总页数
+@property(nonatomic, assign) float xPos;                       // 视图左上角x位置（0~1.0）
+@property(nonatomic, assign) float yPos;                       // 视图左上角y位置（0~1.0）
+@property(nonatomic, assign) int scale;                        // 白板缩放,取值1-200
+@property(nonatomic, copy) NSString *extInfo;                  // 白板自定义扩展信息
+@property(nonatomic, strong) NSMutableDictionary *extProperty; // 白板结构体扩展预留
 @end
 
 typedef enum
@@ -290,55 +279,52 @@ typedef enum
     MEDIA_CLOSE = 0,
     MEDIA_FINI,
     MEDIA_FILEOPEN_ERR, // 打开文件错误
-    MEDIA_FORMAT_ERR, // 格式错误
-    MEDIA_UNSUPPORT, // 不支持
-    MEDIA_EXCEPTION, // 异常
-} MEDIA_STOP_REASON;
-
+    MEDIA_FORMAT_ERR,   // 格式错误
+    MEDIA_UNSUPPORT,    // 不支持
+    MEDIA_EXCEPTION,    // 异常
+} CRMEDIA_STOP_REASON;
 
 typedef enum
 {
     MEDIA_START, // 开始
     MEDIA_PAUSE, // 暂停
-    MEDIA_STOP // 停止
-} MEDIA_STATE;
+    MEDIA_STOP   // 停止
+} CRMEDIA_STATE;
 
 /**********录制**********/
 // added by king 20170801
 typedef NS_ENUM(NSInteger, REC_CONTENT_TYPE) {
-    RECVTP_VIDEO = 0, // 摄像头,_itemDat中应有:camid=MeetingCore::CamID
-    RECVTP_PIC, // 图片,_itemDat中应有:resourceid=xxx
-    RECVTP_SCREEN, // 整个屏幕,_itemDat中可以有:screenid=-1;pid=x;area=QRect
-    RECVTP_MEDIA, // 影音共享
-    RECVTP_TIMESTAMP, // 时间戳水印,_itemDat中应有:resourceid=xxx
-    RECVTP_REMOTE_SCREEN,    //远端屏幕
-    RECVTP_AUDIO = 9, //纯声音录制，_itemDat中应有: termId=123;
-    
-    //文字水印，该类型不会应用width、height参数，_itemDat中应有:
-    //资源id：resourceid:"xxx"，如果存在该参数，则需要按照图片方式处理
-    //文本内容：text:"xxx"，支持%timestamp%特殊参数，代表时间戳
-    //文本颜色：color:，#FFFFFF，格式：#RRGGBB[AA]
-    //背景色：background:#0000007D，格式：#RRGGBB[AA]
-    //字体大小：font-size:18
-    //边距：text-margin:5
+    RECVTP_VIDEO = 0,     // 摄像头,_itemDat中应有:camid=MeetingCore::CamID
+    RECVTP_PIC,           // 图片,_itemDat中应有:resourceid=xxx
+    RECVTP_SCREEN,        // 整个屏幕,_itemDat中可以有:screenid=-1;pid=x;area=QRect
+    RECVTP_MEDIA,         // 影音共享
+    RECVTP_TIMESTAMP,     // 时间戳水印,_itemDat中应有:resourceid=xxx
+    RECVTP_REMOTE_SCREEN, // 远端屏幕
+    RECVTP_AUDIO = 9,     // 纯声音录制，_itemDat中应有: termId=123;
+
+    // 文字水印，该类型不会应用width、height参数，_itemDat中应有:
+    // 资源id：resourceid:"xxx"，如果存在该参数，则需要按照图片方式处理
+    // 文本内容：text:"xxx"，支持%timestamp%特殊参数，代表时间戳
+    // 文本颜色：text-color:，#FFFFFF，格式：#[AA]RRGGBB
+    // 背景色：bk-color:#7D000000，格式：#[AA]RRGGBB
+    // 字体大小：font-size:18
+    // 边距：text-margin:5
     RECVTP_TEXT = 10,
 };
 
-
 typedef NS_ENUM(NSInteger, REC_FILE_STATE) {
     RFS_NoUpload = 0, // 初始值
-    RFS_Uploading, // 上传中
-    RFS_Uploaded, // 已上传
-    RFS_UploadFail // 上传失败
+    RFS_Uploading,    // 上传中
+    RFS_Uploaded,     // 已上传
+    RFS_UploadFail    // 上传失败
 };
 
-
 typedef NS_ENUM(NSInteger, REC_ERR_TYPE) {
-    ERR_NULL = 0, // 初始值
+    ERR_NULL = 0,     // 初始值
     CATCH_SCREEN_ERR, // 捕捉屏幕出错
-    RECORD_MAX, // 超越阈值
-    NO_DISK, // 空间不足
-    OTHRE_ERR ,// 其他错误
+    RECORD_MAX,       // 超越阈值
+    NO_DISK,          // 空间不足
+    OTHRE_ERR,        // 其他错误
     PARAMS_ERR,
     CFG_RESTRICTED,
     MIXER_NOT_EXIST,
@@ -346,30 +332,26 @@ typedef NS_ENUM(NSInteger, REC_ERR_TYPE) {
     FILE_ERR,
 };
 
-
-
-
-
 typedef NS_OPTIONS(NSInteger, REC_DATA_TYPE) {
-    REC_AV_DEFAULT	= 0x0,
-    //音频
-    REC_AUDIO_LOC	= 0x1,
-    REC_AUDIO_OTHER	= 0x2,
-    //视频
-    REC_VIDEO		= 0x4,
+    REC_AV_DEFAULT = 0x0,
+    // 音频
+    REC_AUDIO_LOC = 0x1,
+    REC_AUDIO_OTHER = 0x2,
+    // 视频
+    REC_VIDEO = 0x4,
 };
 
 /* 媒体信息 */
 CRVSDK_EXPORT
 @interface MediaInfo : NSObject
 
-@property (nonatomic, copy) NSString *userID; // 用户ID
-@property (nonatomic, assign) MEDIA_STATE state; // 状态
-@property (nonatomic, copy) NSString *mediaName; // 名称
+@property(nonatomic, copy) NSString *userID;      // 用户ID
+@property(nonatomic, assign) CRMEDIA_STATE state; // 状态
+@property(nonatomic, copy) NSString *mediaName;   // 名称
 
 @end
 
-//编码类型
+// 编码类型
 typedef NS_ENUM(NSUInteger, CRCODEC_ID) {
     CRVSDK_CODECID_NONE = 0,
     CRVSDK_CODECID_H264 = 27,
@@ -380,27 +362,23 @@ typedef NS_ENUM(NSUInteger, CRCODEC_ID) {
 CRVSDK_EXPORT
 @interface StreamInfo : NSObject
 
-@property (nonatomic, assign) short w;
-@property (nonatomic, assign) short h;
-@property (nonatomic, assign) float fps;
-@property (nonatomic, assign) int bps; //单位：bit/秒
-@property (nonatomic, assign) CRCODEC_ID codecID;
+@property(nonatomic, assign) short w;
+@property(nonatomic, assign) short h;
+@property(nonatomic, assign) float fps;
+@property(nonatomic, assign) int bps; // 单位：bit/秒
+@property(nonatomic, assign) CRCODEC_ID codecID;
 
 @end
 
 /* 媒体数据信息 */
 CRVSDK_EXPORT
 @interface MediaDataFrame : NSObject
-{
-@public void *buf; // 图像数据
-}
-
-@property (nonatomic, assign) int datLength; // 图像大小
-@property (nonatomic, assign) VIDEO_FORMAT fmt; // 格式
-@property (nonatomic, assign) int w; // 宽
-@property (nonatomic, assign) int h; // 高
-@property (nonatomic, assign) int64_t ms; // PTS
-
+@property (nonatomic, copy) NSData *picData;
+@property(nonatomic, assign) int datLength;    // 图像大小
+@property(nonatomic, assign) VIDEO_FORMAT fmt; // 格式
+@property(nonatomic, assign) int w;            // 宽
+@property(nonatomic, assign) int h;            // 高
+@property(nonatomic, assign) int64_t ms;       // PTS
 @end
 
 /**********录制**********/
@@ -409,16 +387,16 @@ CRVSDK_EXPORT
 CRVSDK_EXPORT
 @interface RecCfg : NSObject
 
-@property (nonatomic, copy) NSString *filePathName;	// 目标文件名
-@property (nonatomic, assign) int fps; // 帧率,建议不要太高(取值1~24)
-@property (nonatomic, assign) CGSize dstResolution; // 目标分辨率
-@property (nonatomic, assign) int maxBPS; // 码率(720p 1mbps, 1080p 2mbps)
-@property (nonatomic, assign) int defaultQP; // 目标质量(推荐:低:36, 中:28, 高:22)
-@property (nonatomic, assign) REC_DATA_TYPE recDataType; // 录制内容类型(视频+音频)
-@property (nonatomic, assign) BOOL isUploadOnRecording; // 是否边录边上传,默认是NO
-@property (nonatomic, copy) NSString *serverPathFileName; // 文件上传后在服务器上的相对路径和文件名
-@property (nonatomic, assign) BOOL createRepairFile; // 产生异常终止修复文件（mp4/avi需要)
-@property (nonatomic, assign) BOOL bEncrypt; // 是否加密录制文件
+@property(nonatomic, copy) NSString *filePathName;       // 目标文件名
+@property(nonatomic, assign) int fps;                    // 帧率,建议不要太高(取值1~24)
+@property(nonatomic, assign) CGSize dstResolution;       // 目标分辨率
+@property(nonatomic, assign) int maxBPS;                 // 码率(720p 1mbps, 1080p 2mbps)
+@property(nonatomic, assign) int defaultQP;              // 目标质量(推荐:低:36, 中:28, 高:22)
+@property(nonatomic, assign) REC_DATA_TYPE recDataType;  // 录制内容类型(视频+音频)
+@property(nonatomic, assign) BOOL isUploadOnRecording;   // 是否边录边上传,默认是NO
+@property(nonatomic, copy) NSString *serverPathFileName; // 文件上传后在服务器上的相对路径和文件名
+@property(nonatomic, assign) BOOL createRepairFile;      // 产生异常终止修复文件（mp4/avi需要)
+@property(nonatomic, assign) BOOL bEncrypt;              // 是否加密录制文件
 @end
 
 /* 录制信息 */
@@ -431,10 +409,10 @@ CRVSDK_EXPORT
     NSDictionary<NSString *, NSString *> *_itemDat;
 }
 
-@property (nonatomic, assign) REC_CONTENT_TYPE type; // 录制类型
-@property (nonatomic, assign) CGRect itemRt; // 区域
-@property (nonatomic, copy) NSDictionary<NSString *, NSString *> *itemDat; // 数据
-@property (nonatomic, assign) BOOL keepAspectRatio; // 保持比例
+@property(nonatomic, assign) REC_CONTENT_TYPE type;                       // 录制类型
+@property(nonatomic, assign) CGRect itemRt;                               // 区域
+@property(nonatomic, copy) NSDictionary<NSString *, NSString *> *itemDat; // 数据
+@property(nonatomic, assign) BOOL keepAspectRatio;                        // 保持比例
 
 @end
 /* 视频 */
@@ -487,117 +465,102 @@ CRVSDK_EXPORT
 
 /// 录制文字水印
 /// @param itemRt 位置，宽高将忽略
-/// @param text 必须包含的文本内容
+/// @param text 必须包含的文本内容，支持%timestamp%特殊参数，代表时间戳
 - (instancetype)initWithRect:(CGRect)itemRt text:(NSString *)text;
 
 /// 录制文字水印
 /// @param itemRt 位置，宽高将忽略
 /// @param resID 具有唯一属性的字符串id，通过setPicResource将图片存储到sdk内供混图模块使用（可选）
-/// @param text 必须包含的文本内容
-/// @param textColor 文本颜色，格式：#RRGGBB[AA]， 默认#FFFFFF
-/// @param backgroundColor 背景色，格式：#RRGGBB[AA]， 默认#0000007D
+/// @param text 必须包含的文本内容，支持%timestamp%特殊参数，代表时间戳
+/// @param textColor 文本颜色，格式：#[AA]RRGGBB， 默认#FFFFFF
+/// @param backgroundColor 背景色，格式：#[AA]RRGGBB， 默认#7D000000
 /// @param fontSize 字体大小，默认18
 /// @param margin 边距，默认5
-- (instancetype)initWithRect:(CGRect)itemRt resID:(NSString *)resID text:(NSString *)text textColor:(NSString *)textColor backgroundColor:(NSString *)backgroundColor fontSize:(int)fontSize margin:(int)margin;
+- (instancetype)initWithRect:(CGRect)itemRt resID:(nullable NSString *)resID text:(NSString *)text textColor:(nullable NSString *)textColor backgroundColor:(nullable NSString *)backgroundColor fontSize:(int)fontSize margin:(int)margin;
 
-@end
-
-/* 录制文件信息 */
-CRVSDK_EXPORT
-@interface RecFileShow : NSObject
-
-@property (nonatomic, copy) NSString *fileName; // 文件名
-@property (nonatomic, assign) int fileSize; // 文件大小
-@property (nonatomic, copy) NSString *startTime; // 开始时间
-@property (nonatomic, assign) REC_FILE_STATE state; // 录制状态
-@property (nonatomic, assign) int uploadPercent; // 上传进度
-@property (nonatomic, assign) int duration;
-@property (nonatomic, copy) NSString *resolution;
 @end
 
 typedef NS_ENUM(NSInteger, MIXER_STATE) {
     NO_RECORD = 0, // 初始值
-    STARTING, // 准备开始
-    RECORDING, // 录制中
-    PAUSED, // 暂停
-    STOPPING // 停止中
+    STARTING,      // 准备开始
+    RECORDING,     // 录制中
+    PAUSED,        // 暂停
+    STOPPING       // 停止中
 };
 CRVSDK_EXPORT
 @interface MixerCfg : NSObject
-@property (nonatomic, assign) int fps; // 帧率,建议不要太高(取值1~24)
-@property (nonatomic, assign) CGSize dstResolution; // 目标分辨率
-@property (nonatomic, assign) int maxBPS; // 码率(720p 1mbps, 1080p 2mbps)
-@property (nonatomic, assign) int defaultQP; // 目标质量(推荐:低:36, 中:28, 高:22)
-@property (nonatomic, assign) int gop; // I帧周期（直播建议fps*4 普通文件录制建议fps*15）
+@property(nonatomic, assign) int fps;              // 帧率,建议不要太高(取值1~24)
+@property(nonatomic, assign) CGSize dstResolution; // 目标分辨率
+@property(nonatomic, assign) int maxBPS;           // 码率(720p 1mbps, 1080p 2mbps)
+@property(nonatomic, assign) int defaultQP;        // 目标质量(推荐:低:36, 中:28, 高:22)
+@property(nonatomic, assign) int gop;              // I帧周期（直播建议fps*4 普通文件录制建议fps*15）
 @end
 
 CRVSDK_EXPORT
 @interface MixerContent : NSObject
-@property (nonatomic, strong) NSMutableArray <RecContentItem *>* contents; //混图器内容配置
+@property(nonatomic, strong) NSMutableArray<RecContentItem *> *contents; // 混图器内容配置
 @end
 
 typedef NS_ENUM(NSInteger, OUT_TYPE) {
-    
+
     OUT_FILE = 0,
     OUT_LIVE,
 };
 
-typedef NS_ENUM(NSInteger,OUTPUT_STATE)
-{
+typedef NS_ENUM(NSInteger, OUTPUT_STATE) {
     OUTPUT_NONE = 0,
     OUTPUT_CREATED,
     OUTPUT_WRITING,
     OUTPUT_CLOSED,
-    
+
     OUTPUT_ERR,
 };
 
 CRVSDK_EXPORT
 @interface OutputInfo : NSObject
-@property (nonatomic, assign) OUTPUT_STATE  state;
-@property (nonatomic, assign) long long int durationMs;
-@property (nonatomic, assign) long long int fileSize;
-@property (nonatomic, assign) REC_ERR_TYPE errCode;
+@property(nonatomic, assign) OUTPUT_STATE state;
+@property(nonatomic, assign) long long int durationMs;
+@property(nonatomic, assign) long long int fileSize;
+@property(nonatomic, assign) REC_ERR_TYPE errCode;
 @end
 
 CRVSDK_EXPORT
 @interface OutputCfg : NSObject
-@property (nonatomic, assign) OUT_TYPE type;
-//录制配置
-@property (nonatomic, copy) NSString *fileName; // 文件名
-@property (nonatomic, assign) int encryptType; //是否加密
-@property (nonatomic, assign) BOOL isUploadOnRecording; // 是否边录边上传，默认是false
-@property (nonatomic, copy) NSString *serverPathFileName; //文件上传后在服务器上的相对路径和文件名
-//直播配置
-@property (nonatomic, copy) NSString *liveUrl; //目标url
-@property (nonatomic, assign) BOOL live; //开启直播（由服务器替换_liveUrl）
-@property (nonatomic, assign) int errRetryTimes; //失败时重试次数CRVSDK_EXPORT
+@property(nonatomic, assign) OUT_TYPE type;
+// 录制配置
+@property(nonatomic, copy) NSString *fileName;           // 文件名
+@property(nonatomic, assign) int encryptType;            // 是否加密
+@property(nonatomic, assign) BOOL isUploadOnRecording;   // 是否边录边上传，默认是false
+@property(nonatomic, copy) NSString *serverPathFileName; // 文件上传后在服务器上的相对路径和文件名
+// 直播配置
+@property(nonatomic, copy) NSString *liveUrl;   // 目标url
+@property(nonatomic, assign) BOOL live;         // 开启直播（由服务器替换_liveUrl）
+@property(nonatomic, assign) int errRetryTimes; // 失败时重试次数CRVSDK_EXPORT
 @end
 
 CRVSDK_EXPORT
 @interface MixerOutput : NSObject
-@property (nonatomic, strong) NSMutableArray <OutputCfg *> *outputs;
+@property(nonatomic, strong) NSMutableArray<OutputCfg *> *outputs;
 @end
 
 typedef NS_ENUM(NSInteger, CLScaleType) {
     CLScaleTypeAspectFit = 0,  // 等比缩放留空居中显示
-    CLScaleTypeAspectFill = 1,       // 等比缩放裁剪铺满显示
-    CLScaleTypeScaleToFill = 2       // 不等比缩放铺满显示（可能导致图像拉伸）
+    CLScaleTypeAspectFill = 1, // 等比缩放裁剪铺满显示
+    CLScaleTypeToFill = 2      // 不等比缩放铺满显示（可能导致图像拉伸）
 };
 
-typedef NS_ENUM(NSUInteger, MirrorType) {
-    MIRROR_AUTO, // 本地前置摄像头自动镜像
-    MIRROR_OFF,  // 不镜像
-    MIRROR_ON,   // 镜像
+typedef NS_ENUM(NSUInteger, CLMirrorType) {
+    CLMirrorTypeAuto = 0, // 自动（移动端本地前置摄像头镜像）
+    CLMirrorTypeOff = 1,  // 不镜像
+    CLMirrorTypeOn = 2    // 强制镜像
 };
 
 /* added by king 20180312 */
 CRVSDK_EXPORT
 @interface CLBaseView : UIView
 
-@property (nonatomic, assign) CLScaleType scaleType; // 显示模式
-@property (nonatomic, assign) MirrorType mirrorType; // 镜像模式
-
+@property(nonatomic, assign) CLScaleType scaleType;   // 显示模式
+@property(nonatomic, assign) CLMirrorType mirrorType; // 镜像模式
 
 - (UIImage *)getShowPic;
 - (int)getPicWidth;
@@ -613,13 +576,13 @@ CRVSDK_EXPORT
 CRVSDK_EXPORT
 @interface CLCameraView : CLBaseView
 
-@property (nonatomic, strong) UsrVideoId *usrVideoId;
-@property (nonatomic, assign) int camShowNO;
-@property (nonatomic, assign) CGSize videoSize;
+@property(nonatomic, strong, nullable) UsrVideoId *usrVideoId;
+@property(nonatomic, assign) int camShowNO;
+@property(nonatomic, assign) CGSize videoSize;
 
-- (UIImage*)getVideoImage;
-- (void)setUsrVideoId:(UsrVideoId *)usrVideoId;
-- (void)setUsrVideoId:(UsrVideoId *)usrVideoId qualityLv:(int)qualityLv;
+- (UIImage *)getVideoImage;
+- (void)setUsrVideoId:(nullable UsrVideoId *)usrVideoId;
+- (void)setUsrVideoId:(nullable UsrVideoId *)usrVideoId qualityLv:(int)qualityLv;
 
 @end
 
@@ -635,22 +598,21 @@ CRVSDK_EXPORT
 
 CRVSDK_EXPORT
 @interface CLShareView : UIView
-@property (nonatomic, assign) BOOL isSharer;
+@property(nonatomic, assign) BOOL isSharer;
 - (void)clearFrame;
 - (void)setShareSrcSize:(CGSize)shareSrcSize;
 - (void)updateScreenView;
 - (void)setDelTime:(double)time;
-- (void)setMarkColor:(UIColor*)color;
+- (void)setMarkColor:(UIColor *)color;
 - (void)setMarkLineW:(int)lineW;
 @end
 
 /**< 画笔形状 */
-typedef NS_ENUM(NSInteger, ShapeType)
-{
+typedef NS_ENUM(NSInteger, ShapeType) {
     ST_curve = 0, /**< 曲线(默认) */
-    ST_line, /**< 直线 */
-    ST_ellipse, /**< 椭圆 */
-    ST_rect, /**< 矩形 */
+    ST_line,      /**< 直线 */
+    ST_ellipse,   /**< 椭圆 */
+    ST_rect,      /**< 矩形 */
 };
 
 @class CLBrushView;
@@ -667,11 +629,11 @@ typedef NS_ENUM(NSInteger, ShapeType)
 CRVSDK_EXPORT
 @interface CLBrushView : UIView
 
-@property (nonatomic, strong) UIColor *brushColor; /** 颜色 */
-@property (nonatomic, assign) CGFloat brushWidth; /**< 宽度 */
-@property (nonatomic, assign) ShapeType shapeType; /**< 形状 */
-@property (nonatomic, strong) id <BKBrushViewDelegate> delegate; /**< 代理 */
-@property (nonatomic, assign) CGSize shareSrcSize;
+@property(nonatomic, strong) UIColor *brushColor;              /** 颜色 */
+@property(nonatomic, assign) CGFloat brushWidth;               /**< 宽度 */
+@property(nonatomic, assign) ShapeType shapeType;              /**< 形状 */
+@property(nonatomic, strong) id<BKBrushViewDelegate> delegate; /**< 代理 */
+@property(nonatomic, assign) CGSize shareSrcSize;
 
 /**
  撤销
@@ -688,78 +650,75 @@ CRVSDK_EXPORT
 @end
 
 /**个各个模块 */
-typedef NS_ENUM(NSInteger, MainPageType)
-{
+typedef NS_ENUM(NSInteger, MainPageType) {
     MAINPAGE_UNKNOW = -1,
     MAINPAGE_VIDEOWALL = 0,
     MAINPAGE_SCREENSHARE,
     MAINPAGE_WHITEBOARD,
     MAINPAGE_MEDIASHARE
-};//视频墙、共享、白板
+}; // 视频墙、共享、白板
 
 /* 白板 (king 20180716) */
-typedef NS_ENUM(NSInteger, CLShapeType)
-{
+typedef NS_ENUM(NSInteger, CLShapeType) {
     CLSHAPE_NULL,
-    CLSHAPE_PEN,            //画笔
-    CLSHAPE_LINE,           //直线
-    CLSHAPE_RECT,           //矩形
-    CLSHAPE_ELLIPSE,        //圆
-    CLSHAPE_ARROW,          //箭头
-    CLSHAPE_TEXT,           //文本
-    CLSHAPE_IMAGE,          //图片
-    CLSHAPE_CHOOSE = 1000,  //选择
-    CLSHAPE_ERASER,         //橡皮擦
-    CLSHAPE_SCROLL,         //翻页或移动画布
+    CLSHAPE_PEN,           // 画笔
+    CLSHAPE_LINE,          // 直线
+    CLSHAPE_RECT,          // 矩形
+    CLSHAPE_ELLIPSE,       // 圆
+    CLSHAPE_ARROW,         // 箭头
+    CLSHAPE_TEXT,          // 文本
+    CLSHAPE_IMAGE,         // 图片
+    CLSHAPE_CHOOSE = 1000, // 选择
+    CLSHAPE_ERASER,        // 橡皮擦
+    CLSHAPE_SCROLL,        // 翻页或移动画布
 };
-typedef NS_ENUM(NSInteger, CLBoardViewMarkExceptionType)
-{
+typedef NS_ENUM(NSInteger, CLBoardViewMarkExceptionType) {
     CLMarkExceptionTypeUnknown,
-    CLMarkExceptionTypeSinglePageLimit,   // 单页标注已达最大无法再标注通知
-    CLMarkExceptionTypeSingleLineLimt,    // 单笔标注超长截断通知
+    CLMarkExceptionTypeSinglePageLimit, // 单页标注已达最大无法再标注通知
+    CLMarkExceptionTypeSingleLineLimt,  // 单笔标注超长截断通知
 };
 CRVSDK_EXPORT
 @interface SubPage : NSObject
 
-@property (nonatomic, assign) short termID;
-@property (nonatomic, assign) short localID;
+@property(nonatomic, assign) short termID;
+@property(nonatomic, assign) short localID;
 
 @end
 
 CRVSDK_EXPORT
 @interface SubPageInfo : NSObject
 
-@property (nonatomic, strong) SubPage *boardID;
-@property (nonatomic, copy) NSString *title;
-@property (nonatomic, assign) int width;
-@property (nonatomic, assign) int height;
-@property (nonatomic, assign) int pageCount;
-@property (nonatomic, assign) int curPage;
-@property (nonatomic, assign) int pagePos1;
-@property (nonatomic, assign) int pagePos2;
+@property(nonatomic, strong) SubPage *boardID;
+@property(nonatomic, copy) NSString *title;
+@property(nonatomic, assign) int width;
+@property(nonatomic, assign) int height;
+@property(nonatomic, assign) int pageCount;
+@property(nonatomic, assign) int curPage;
+@property(nonatomic, assign) int pagePos1;
+@property(nonatomic, assign) int pagePos2;
 @end
 
 /* 文档列表*/
 CRVSDK_EXPORT
 @interface NetDiskDocDir : NSObject
-@property (nonatomic, copy) NSString *name;
-@property (nonatomic, strong) NSMutableArray <CRFileInfo *>* files;
-@property (nonatomic, strong) NSMutableArray <NetDiskDocDir *>* dirs;
+@property(nonatomic, copy) NSString *name;
+@property(nonatomic, strong) NSMutableArray<CRFileInfo *> *files;
+@property(nonatomic, strong) NSMutableArray<NetDiskDocDir *> *dirs;
 @end
 
 /*获取文档页信息结果 */
 CRVSDK_EXPORT
 @interface GetDocPageInfoRslt : NSObject
-@property (nonatomic, assign) int width;
-@property (nonatomic, assign) int height;
-@property (nonatomic, strong) NSMutableArray <NSString *>* files;
+@property(nonatomic, assign) int width;
+@property(nonatomic, assign) int height;
+@property(nonatomic, strong) NSMutableArray<NSString *> *files;
 @end
 CRVSDK_EXPORT
 @interface BoardViewToolProperty : NSObject
-@property (nonatomic, assign) CGFloat lineWidth;  // 线宽
-@property (nonatomic, copy) UIColor *strokeStyle;  // 画笔及文本颜色
-@property (nonatomic, copy) UIFont *font;  // 文本属性
-@property (nonatomic, assign) NSTextAlignment textAlign;  // 文本对齐
+@property(nonatomic, assign) CGFloat lineWidth;         // 线宽
+@property(nonatomic, copy) UIColor *strokeStyle;        // 画笔及文本颜色
+@property(nonatomic, copy) UIFont *font;                // 文本属性
+@property(nonatomic, assign) NSTextAlignment textAlign; // 文本对齐
 @end
 @class CLBoardView;
 #pragma mark - ----------------------------------------------- 白板View
@@ -775,23 +734,24 @@ CRVSDK_EXPORT
 
 CRVSDK_EXPORT
 @interface CLBoardViewAttr : NSObject
-@property (nonatomic, assign) BOOL readOnly; // 不可标注
-@property (nonatomic, assign) BOOL asyncPage; // 是否同步页面
-@property (nonatomic, assign) BOOL followPage; // 是否跟随页面(滑动翻页)
-@property (nonatomic, assign) BOOL asyncScale; // 是否同步缩放
-@property (nonatomic, assign) BOOL followScale; // 是否跟随缩放
+@property(nonatomic, assign) BOOL readOnly;    // 不可标注
+@property(nonatomic, assign) BOOL asyncPage;   // 是否同步页面
+@property(nonatomic, assign) BOOL followPage;  // 是否跟随页面(滑动翻页)
+@property(nonatomic, assign) BOOL asyncScale;  // 是否同步缩放
+@property(nonatomic, assign) BOOL followScale; // 是否跟随缩放
 @end
 
 CRVSDK_EXPORT
 @interface CLBoardViewToolAttr : NSObject
-@property (nonatomic, assign) int lineWidth; // 画笔粗细
-@property (nonatomic, assign) int color; // 画笔颜色
+@property(nonatomic, assign) int lineWidth; // 画笔粗细
+@property(nonatomic, assign) int color;     // 画笔颜色
 @end
+NS_ASSUME_NONNULL_END
 
 NS_ASSUME_NONNULL_BEGIN
 CRVSDK_EXPORT
 @interface CLBoardView : UIView
-@property (nonatomic, readonly, strong) UITableView *tableView;
+@property(nonatomic, readonly, strong) UITableView *tableView;
 
 // 设置内容页背景色，默认白色
 - (void)setPageBackgroundColor:(UIColor *)pageBackgroundColor;
@@ -873,7 +833,7 @@ CRVSDK_EXPORT
 
 @end
 NS_ASSUME_NONNULL_END
-#pragma mark ----------------------------------------------- 视频会议回调接口
+#pragma mark----------------------------------------------- 视频会议回调接口
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -890,13 +850,11 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)enterMeetingRslt:(CRVIDEOSDK_ERR_DEF)code;
 
-
 /**
  结束会议回调
  @param code 结果码
  */
 - (void)stopMeetingRslt:(CRVIDEOSDK_ERR_DEF)code;
-
 
 /**
  会议被结束回调
@@ -905,10 +863,16 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  会议掉线（被踢出等非网络因素）
-*/
+ @param reason 掉线原因
+ */
 - (void)meetingDropped:(CRVIDEOSDK_MEETING_DROPPED_REASON)reason;
 
-- (void)kickoutRslt:(CRVIDEOSDK_ERR_DEF)sdkErr userID:(NSString*)userID;
+/**
+ 踢出用户结果回调
+ @param sdkErr SDK错误码
+ @param userID 被踢出的用户ID
+ */
+- (void)kickoutRslt:(CRVIDEOSDK_ERR_DEF)sdkErr userID:(NSString *)userID;
 
 /**
  会议状态改变
@@ -921,11 +885,26 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)notifyLockRoomFail:(bool)lock;
 
 /**
+ 设置昵称响应回调
+ @param sdkErr SDK错误码
+ @param userid 用户ID
+ @param newName 新昵称
+ */
+- (void)setNickNameRsp:(CRVIDEOSDK_ERR_DEF)sdkErr userid:(NSString *)userid newName:(NSString *)newName;
+
+/**
+ 通知昵称变更
+ @param userid 用户ID
+ @param oldName 旧昵称
+ @param newName 新昵称
+ */
+- (void)notifyNickNameChanged:(NSString *)userid oldName:(NSString *)oldName newName:(NSString *)newName;
+
+/**
  成员进入会议
  @param userID 用户ID
  */
 - (void)userEnterMeeting:(NSString *)userID;
-
 
 /**
  成员离开会议
@@ -933,14 +912,12 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)userLeftMeeting:(NSString *)userID;
 
-
 /**
  网络状态改变回调
  最新网络评分0~10(10分为最佳网络)
  @param level 网络等级
  */
 - (void)netStateChanged:(int)level;
-
 
 /**********音频**********/
 
@@ -953,26 +930,23 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)micEnergyUpdate:(NSString *)userID oldLevel:(int)oldLevel newLevel:(int)newLevel;
 
-
-
 /**
  本地音频设备变化回调
  */
 - (void)audioDevChanged;
 
-
 /**
  通知语音PCM数据
- 
+
  @param aSide 声道类型
  @param audioDat  PCM数据
  */
-- (void)audioPCMData:(int)aSide audioDat:(NSData*)audioDat;
+- (void)audioPCMData:(int)aSide audioDat:(NSData *)audioDat;
 
-//通知被设置变声(type=0即不变声)
+// 通知被设置变声(type=0即不变声)
 - (void)notifySetVoiceChange:(NSString *)userID type:(int)type oprUserID:(NSString *)oprUserID;
 
-//通知环回测试状态变化
+// 通知环回测试状态变化
 - (void)notifyEchoTestState:(bool)bTesting;
 
 /**
@@ -987,7 +961,6 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)audioStatusChanged:(NSString *)userID oldStatus:(AUDIO_STATUS)oldStatus newStatus:(AUDIO_STATUS)newStatus;
 
-
 /**********视频**********/
 
 /**
@@ -998,13 +971,11 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)videoStatusChanged:(NSString *)userID oldStatus:(VIDEO_STATUS)oldStatus newStatus:(VIDEO_STATUS)newStatus;
 
-
 /**
  打开视频设备回调
  @param bSuccess 是否成功打开
  */
 - (void)openVideoRslt:(NSString *)devID success:(BOOL)bSuccess;
-
 
 /**
  成员有新的视频图像数据到来回调
@@ -1014,13 +985,11 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)notifyVideoData:(UsrVideoId *)userID frameTime:(long)frameTime;
 
-
 /**
  本地视频设备变化回调
  @param userID 用户ID
  */
 - (void)videoDevChanged:(NSString *)userID;
-
 
 /**
  本地默认视频设备变化回调
@@ -1029,19 +998,18 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)defVideoChanged:(NSString *)userID videoID:(short)videoID;
 
-
 /**********屏幕共享**********/
 
 /**
  主动开启了屏幕共享结果
- 
+
  @param sdkErr sdkErr
  */
 - (void)startScreenShareRslt:(CRVIDEOSDK_ERR_DEF)sdkErr;
 
 /**
  主动停止了屏幕共享
- 
+
  @param sdkErr sdkErr
  */
 - (void)stopScreenShareRslt:(CRVIDEOSDK_ERR_DEF)sdkErr;
@@ -1053,24 +1021,22 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  请求屏幕共享通知
  */
-- (void)notifyRequestShare:(NSString*)shareId requestId:(NSString*)requestId param:(NSString*)param;
+- (void)notifyRequestShare:(NSString *)shareId requestId:(NSString *)requestId param:(NSString *)param;
 
 /**
  取消屏幕共享通知
  */
-- (void)notifyCancelShareRequestion:(NSString*)shareId requestId:(NSString*)requestId;
+- (void)notifyCancelShareRequestion:(NSString *)shareId requestId:(NSString *)requestId;
 
 /**
  拒绝屏幕共享请求通知
  */
-- (void)notifyRejectShareRequestion:(NSString*)shareId requestId:(NSString*)requestId param:(NSString*)param;
-
+- (void)notifyRejectShareRequestion:(NSString *)shareId requestId:(NSString *)requestId param:(NSString *)param;
 
 /**
  通知他人屏幕共享停止回调
  */
 - (void)notifyScreenShareStopped:(NSString *)oprUserID;
-
 
 /**
  屏幕共享数据更新回调
@@ -1089,14 +1055,12 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  赋予控制权限通知
  */
-- (void)notifyGiveCtrlRight:(NSString*)operId targetId:(NSString*)targetId;
-
+- (void)notifyGiveCtrlRight:(NSString *)operId targetId:(NSString *)targetId;
 
 /**
  收回控制权限通知
  */
-- (void)notifyReleaseCtrlRight:(NSString*)operId targetId:(NSString*)targetId;
-
+- (void)notifyReleaseCtrlRight:(NSString *)operId targetId:(NSString *)targetId;
 
 /**
  屏幕共享尺寸变化
@@ -1106,14 +1070,37 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)notifyScreenShareCtrlMouseMsg:(int)eventType xPos:(int)xPos yPos:(int)yPos mouseData:(int)mouseData;
 
 - (void)notifyScreenShareCtrlKeyMsg:(int)keyCode bExtendedKey:(BOOL)bExtendedKey bKeyDonw:(BOOL)bKeyDonw;
+
 /**********IM**********/
-// IM消息发送结果
+
+/**
+ IM消息发送结果回调
+ @param taskID 任务ID
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)sendIMmsgRlst:(NSString *)taskID sdkErr:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
-// 通知收到文本消息
+
+/**
+ 通知收到文本消息
+ @param romUserID 发送消息的用户ID
+ @param text 文本内容
+ @param sendTime 发送时间
+ */
 - (void)notifyIMmsg:(NSString *)romUserID text:(NSString *)text sendTime:(int)sendTime;
 
+/**
+ 发送自定义会议消息结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)sendCustomMeetingMsgRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 通知收到自定义会议消息
+ @param fromUserID 发送消息的用户ID
+ @param jsonDat 消息数据，json格式字符串
+ */
 - (void)notifyCustomMeetingMsg:(NSString *)fromUserID jsonDat:(NSString *)jsonDat;
 
 /**********录制**********/
@@ -1125,14 +1112,13 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)recordErr:(REC_ERR_TYPE)sdkErr;
 
-
 /**
  本地录制文件，本地直播信息通知
  @param mixerID 混图器唯一标识
  @param nameUrl 录像名称或直播Url
  @param outputInfo 输出信息
  */
-- (void)locMixerOutputInfo:(NSString*)mixerID nameUrl:(NSString*)nameUrl outputInfo:(OutputInfo*)outputInfo;
+- (void)locMixerOutputInfo:(NSString *)mixerID nameUrl:(NSString *)nameUrl outputInfo:(OutputInfo *)outputInfo;
 
 /**
  录制过程状态改变回调
@@ -1144,31 +1130,7 @@ NS_ASSUME_NONNULL_BEGIN
  录制过程状态改变回调
  @param state 录制状态
  */
-- (void)locMixerStateChanged:(NSString*)mixerID state:(MIXER_STATE)state;
-/**
- 录制文件上传进度回调
- @param fileName 录制文件路径
- @param percent 上传进度
- */
-- (void)notifyRecordFileUploadProgress:(NSString *)fileName percent:(int)percent;
-
-
-- (void)notifyRecordFileStateChanged:(NSString *)fileName state:(REC_FILE_STATE)state;
-
-/**
- 录制文件上传成功回调
- @param fileName 录制文件名称
- @param fileUrl 录制文件路径
- */
-- (void)uploadRecordFileSuccess:(NSString *)fileName fileUrl:(NSString *)fileUrl;
-
-
-/**
- 录制文件上传出错回调
- @param fileName 录制文件路径
- @param sdkErr 错误码
- */
-- (void)uploadRecordFile:(NSString *)fileName err:(CRVIDEOSDK_ERR_DEF)sdkErr;
+- (void)locMixerStateChanged:(NSString *)mixerID state:(MIXER_STATE)state;
 
 /**********云端录制**********/
 // added by king 20180327
@@ -1186,8 +1148,7 @@ NS_ASSUME_NONNULL_BEGIN
  @param sdkErr 错误码
  @param opratorID 混图id
  */
-- (void)svrMixerStateChanged:(MIXER_STATE)state err:(CRVIDEOSDK_ERR_DEF)sdkErr opratorID:(NSString*)opratorID;
-
+- (void)svrMixerStateChanged:(MIXER_STATE)state err:(CRVIDEOSDK_ERR_DEF)sdkErr opratorID:(NSString *)opratorID;
 
 - (void)startSvrMixerFailed:(CRVIDEOSDK_ERR_DEF)sdkErr;
 
@@ -1200,16 +1161,47 @@ NS_ASSUME_NONNULL_BEGIN
  云端录制文件、云端直播信息变化通知
  @param outputInfo 录制文件、直播信息通知
  */
-- (void)svrMixerOutPutInfo:(OutputInfo*)outputInfo;
+- (void)svrMixerOutPutInfo:(OutputInfo *)outputInfo;
 
-- (void)svrMixerOutPutJsonInfo:(NSString*)outputInfo;
+- (void)svrMixerOutPutJsonInfo:(NSString *)outputInfo;
 
 // 新云端录制/直播
+/**
+ 创建云端混流器失败回调
+ @param mixerID 混流器ID
+ @param err 错误码
+ */
 - (void)createCloudMixerFailed:(NSString *)mixerID err:(CRVIDEOSDK_ERR_DEF)err;
+
+/**
+ 云端混流器状态变更通知
+ @param operatorID 操作者ID（发起操作的用户ID）
+ @param mixerID 混流器ID
+ @param state 混流器状态
+ @param exParam 扩展参数
+ */
 - (void)cloudMixerStateChanged:(NSString *)operatorID mixerID:(NSString *)mixerID state:(MIXER_STATE)state exParam:(NSString *)exParam;
+
+/**
+ 云端混流器内容变更通知
+ @param mixerID 混流器ID
+ */
 - (void)cloudMixerInfoChanged:(NSString *)mixerID;
+
+/**
+ 云端混流器输出信息变更通知
+ @param mixerID 混流器ID
+ @param jsonStr 输出信息，json格式字符串
+ */
 - (void)cloudMixerOutputInfoChanged:(NSString *)mixerID jsonStr:(NSString *)jsonStr;
 
+/**
+ 云端混流器事件通知
+ @param mixerID 混流器ID
+ @param eventType 事件类型
+ @param jsonStr 事件数据，json格式字符串
+ */
+- (void)cloudMixerEvent:(NSString *)mixerID eventType:(CRVIDEOSDK_CLOUDMIXER_EVENT_TYPE)eventType jsonStr:(NSString *)jsonStr;
 
 /**********影音**********/
 
@@ -1232,21 +1224,18 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)notifyMediaPause:(NSString *)userid bPause:(BOOL)bPause;
 
-
 /**
  影音停止播放回调
  @param userid 用户ID
  @param reason 停止播放原因
  */
-- (void)notifyMediaStop:(NSString *)userid reason:(MEDIA_STOP_REASON)reason;
-
+- (void)notifyMediaStop:(NSString *)userid reason:(CRMEDIA_STOP_REASON)reason;
 
 /**
  视频帧数据已解好回调
  @param userid 用户ID
  */
 - (void)notifyMemberMediaData:(NSString *)userid curPos:(int)curPos;
-
 
 // added by king 20170818
 
@@ -1256,7 +1245,6 @@ NS_ASSUME_NONNULL_BEGIN
  @param picSZ 图像尺寸
  */
 - (void)notifyMediaOpened:(long)totalTime size:(CGSize)picSZ;
-
 
 /**
  设定播放位置完成
@@ -1285,21 +1273,12 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)sendMarkData:(MarkData *)markData;
 - (void)sendAllMarkData:(NSArray<MarkData *> *)markDatas;
 - (void)clearAllMarks;
-//v4接口
-- (void)delMarkData:(NSArray<NSString *> *)data operatorID:(NSString*)operatorID;
+// v4接口
+- (void)delMarkData:(NSArray<NSString *> *)data operatorID:(NSString *)operatorID;
 
-
-- (void)getSharerSrcPicRsp:(NSData*)picDat picSZ:(CGSize)picSZ;
-
-/* 网盘 */
-- (void)getNetDiskFileListRslt:(NetDiskDocDir*)dirNode;
-
-//通知会议网盘上传下载进度
-- (void)notifyNetDiskTransforProgress:(NSString*)fileID percent:(int)percent isUpload:(bool)isUpload;
-
+- (void)getSharerSrcPicRsp:(NSData *)picDat picSZ:(CGSize)picSZ;
 
 // V2白板通知
-
 /**
  通知创建子功能页白板
  @param board 子功能页信息
@@ -1309,7 +1288,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  通知关闭白板
- @param boardID 白板子功能页ID
+ @param board 子功能页信息
  @param operatorID 操作者
  */
 - (void)notifyCloseBoard:(BoardInfo *)board operatorID:(NSString *)operatorID;
@@ -1329,65 +1308,150 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param boardIDList 白板ID列表
 - (void)notifyInitBoardList:(NSArray<NSString *> *)boardIDList;
 
-- (void)setNickNameRsp:(CRVIDEOSDK_ERR_DEF)sdkErr userid:(NSString*)userid newName:(NSString*)newName;
+// 会议属性  用户属性
 
-- (void)notifyNickNameChanged:(NSString*)userid oldName:(NSString*)oldName newName:(NSString*)newName;
+/**
+ 获取会议全部属性成功回调
+ @param attrSeq 会议属性列表
+ @param cookie 用户自定义数据
+ */
+- (void)getMeetingAllAttrsSuccess:(MeetingAttrs *)attrSeq cookie:(NSString *)cookie;
 
-//会议属性  用户属性
-- (void)getMeetingAllAttrsSuccess:(MeetingAttrs*)attrSeq cookie:(NSString *)cookie;
-
+/**
+ 获取会议全部属性失败回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)getMeetingAllAttrsFail:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 获取会议属性成功回调
+ @param attrSeq 会议属性列表
+ @param cookie 用户自定义数据
+ */
 - (void)getMeetingAttrsSuccess:(MeetingAttrs *)attrSeq cookie:(NSString *)cookie;
 
+/**
+ 获取会议属性失败回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)getMeetingAttrsFail:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 重置会议属性结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)resetMeetingAttrsRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 添加或更新会议属性结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)addOrUpdateMeetingAttrsRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 删除会议属性结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)delMeetingAttrsRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 清空会议属性结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)clearMeetingAttrsRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
-- (void)getUserAttrsSuccess:(UsrMeetingAttrs*)attrMap cookie:(NSString *)cookie;
+/**
+ 获取用户属性成功回调
+ @param attrMap 用户属性映射
+ @param cookie 用户自定义数据
+ */
+- (void)getUserAttrsSuccess:(UsrMeetingAttrs *)attrMap cookie:(NSString *)cookie;
 
+/**
+ 获取用户属性失败回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)getUserAttrsFail:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 设置用户属性结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)setUserAttrsRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 添加或更新用户属性结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)addOrUpdateUserAttrsRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 删除用户属性结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)delUserAttrsRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 清空所有用户属性结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)clearAllUserAttrsRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
+/**
+ 清空指定用户属性结果回调
+ @param sdkErr SDK错误码
+ @param cookie 用户自定义数据
+ */
 - (void)clearUserAttrsRslt:(CRVIDEOSDK_ERR_DEF)sdkErr cookie:(NSString *)cookie;
 
-- (void)notifyMeetingAttrsChanged:(MeetingAttrs*)add updates:(MeetingAttrs*)updates delKeys:(NSMutableArray<NSString*>*)delKeys;
+/**
+ 会议属性变更通知
+ @param add 新增的属性
+ @param updates 更新的属性
+ @param delKeys 删除的属性键列表
+ */
+- (void)notifyMeetingAttrsChanged:(MeetingAttrs *)add updates:(MeetingAttrs *)updates delKeys:(NSMutableArray<NSString *> *)delKeys;
 
-- (void)notifyUserAttrsChanged:(NSString*)uid adds:(MeetingAttrs*)adds updates:(MeetingAttrs*)updates delKeys:(NSMutableArray<NSString*>*)delKeys;
+/**
+ 用户属性变更通知
+ @param uid 用户ID
+ @param adds 新增的属性
+ @param updates 更新的属性
+ @param delKeys 删除的属性键列表
+ */
+- (void)notifyUserAttrsChanged:(NSString *)uid adds:(MeetingAttrs *)adds updates:(MeetingAttrs *)updates delKeys:(NSMutableArray<NSString *> *)delKeys;
 
 @end
 
 NS_ASSUME_NONNULL_END
 
-#pragma mark ----------------------------------------------- 音频数据回调
+#pragma mark----------------------------------------------- 音频数据回调
 NS_ASSUME_NONNULL_BEGIN
 @protocol CRAudioFrameCallBack <NSObject>
 @optional
-//采集的原始音频数据
+// 采集的原始音频数据
 - (void)onRecordAudioFrame:(AudioFrame *)frm;
-//播放的原始音频数据
+// 播放的原始音频数据
 - (void)onPlaybackAudioFrame:(AudioFrame *)frm;
-//用户的混音前原始音频数据
+// 用户的混音前原始音频数据
 - (void)onPlaybackAudioFrameBeforeMixing:(NSString *)userId frm:(AudioFrame *)frm;
-//采集+播放混音后数据
+// 采集+播放混音后数据
 - (void)onMixedAudioFrame:(AudioFrame *)frm;
 @end
 NS_ASSUME_NONNULL_END
 
-#pragma mark ----------------------------------------------- 视频会议类
+#pragma mark----------------------------------------------- 视频会议类
 NS_ASSUME_NONNULL_BEGIN
 
 CRVSDK_EXPORT
@@ -1399,18 +1463,17 @@ CRVSDK_EXPORT
  */
 + (RTCMeeting *)shareInstance;
 
-
 /**
  设置回调
  @param callBack 代理对象
  */
-- (void)setMeetingCallBack:(id <RTCMeetingCallBack>)callBack;
+- (void)setMeetingCallBack:(id<RTCMeetingCallBack>)callBack;
 
 /**
  注册回调
  @param callBack 代理对象
  */
-- (void)registerMeetingCallback:(id <RTCMeetingCallBack>)callBack;
+- (void)registerMeetingCallback:(id<RTCMeetingCallBack>)callBack;
 
 /**
  移除回调
@@ -1422,35 +1485,51 @@ CRVSDK_EXPORT
  设置音频数据回调
  @param callback 代理对象，传入nil移除回调
 */
-- (void)setAudioFrameObserver:(id<CRAudioFrameCallBack>)callback;
+- (void)setAudioFrameObserver:(id<CRAudioFrameCallBack> _Nullable)callback;
 
-#pragma mark ----------------------------------------------- 会议接口
-
-/**
- 进入会议
- (只有入会成功,才能进行后续操作)
- @param meetID 会议ID
- @param nickname 昵称
- */
-- (void)enterMeeting:(int)meetID nickname:(NSString *)nickname;
+#pragma mark----------------------------------------------- 会议接口
 
 /**
- 进入会议
- (只有入会成功,才能进行后续操作)
- @param meetID 会议ID
- @param pswd 会议密码
- @param userID 用户ID
- @param nikeName 用户昵称
+ 进入房间
+ @param meetID 房间ID
+ @param nickname 房间内的昵称，长度不能大于128，传 nil 时使用登录的 userID
+ @param roomToken 房间Token，在项目"启用房间鉴权"时，此参数必传
  */
 - (void)enterMeeting:(int)meetID
-                pswd:(NSString *)pswd
-              userID:(NSString *)userID
-            nikeName:(NSString *)nikeName DEPRECATED_MSG_ATTRIBUTE("use enterMeeting: instead");
+            nickname:(nullable NSString *)nickname
+           roomToken:(nullable NSString *)roomToken;
+
+/**
+ 进入房间（仅房间ID）
+ @param meetID 房间ID
+ @discussion nickname 使用登录 UserID
+ */
+- (void)enterMeeting:(int)meetID;
+
+/**
+ 进入房间（指定nickname）
+ @param meetID 房间ID
+ @param nickname 昵称
+ */
+- (void)enterMeeting:(int)meetID nickname:(nullable NSString *)nickname;
+
+/**
+ 进入房间（指定Token）
+ @param meetID 房间ID
+ @param roomToken 房间Token
+ @discussion nickname 使用登录 UserID，适用于"启用房间鉴权"的场景
+ */
+- (void)enterMeeting:(int)meetID roomToken:(nullable NSString *)roomToken;
 
 /**
  离开会议
  */
 - (void)exitMeeting;
+
+/**
+ 结束会议
+ */
+- (void)stopMeeting;
 
 /**
  检查指定用户是否进入了会议
@@ -1460,11 +1539,17 @@ CRVSDK_EXPORT
 - (BOOL)isUserInMeeting:(NSString *)userID;
 
 /**
+ 更新房间token
+ @param roomToken 房间token
+ @return 错误码，CRVIDEOSDK_NOERR 代表调用成功
+ */
+- (CRVIDEOSDK_ERR_DEF)updateRoomToken:(NSString *)roomToken;
+
+/**
  获取自身的 userID(进入会议成功才能使用)
  @return 自身的 userID
  */
 - (NSString *)getMyUserID;
-
 
 - (short)getMyTermID;
 
@@ -1475,13 +1560,18 @@ CRVSDK_EXPORT
  */
 - (NSString *)getNickName:(NSString *)userID;
 
-- (void)setNickName:(NSString*)userID nickName:(NSString*)nickName;
+/**
+ 设置指定用户昵称
+ @param userID 用户ID
+ @param nickName 新昵称
+ */
+- (void)setNickName:(NSString *)userID nickName:(NSString *)nickName;
 
 /**
  获取会议成员列表
  @return 会议成员列表
  */
-- (NSMutableArray <MemberInfo *> *)getAllMembers;
+- (NSMutableArray<MemberInfo *> *)getAllMembers;
 
 /**
  获取指定会议成员信息
@@ -1496,39 +1586,33 @@ CRVSDK_EXPORT
 */
 - (void)kickout:(NSString *)userid;
 
-#pragma mark ----------------------------------------------- 音频接口
+#pragma mark----------------------------------------------- 音频接口
 /**
  麦克风设置
  */
-- (void)setAudioCfg:(AudioCfg*)cfg;
+- (void)setAudioCfg:(AudioCfg *)cfg;
 
 /**
  获取麦克风设置
- 
+
  @return 麦克风设置
  */
-- (AudioCfg*) getAudioCfg;
+- (AudioCfg *)getAudioCfg;
 
 /**
- 麦克风音量增益
- 
+ 设置麦克风音量增益
+
  @param scale  麦克风音量增益（范围：1-20）
  @return 是否成功
  */
 - (bool)setMicVolumeScaling:(int)scale;
 
 /**
- 获取本地麦音量(level:0~255)
- @return 本地麦音量
- */
-- (int)getMicVolume;
+ 获取麦克风音量增益
 
-/**
- 设置本地麦音量(level:0~255)
- @param level 本地麦音量
- @return 设置是否成功
+ @return 麦克风音量增益
  */
-- (bool)setMicVolume:(int)level;
+- (int)getMicVolumeScaling;
 
 /**
  获取本地喇叭音量(level:0~255)
@@ -1549,7 +1633,6 @@ CRVSDK_EXPORT
  */
 - (void)openMic:(NSString *)userId;
 
-
 /**
  关麦
  @param userId 用户ID
@@ -1569,14 +1652,12 @@ CRVSDK_EXPORT
  */
 - (int)getMicEnergy:(NSString *)userID;
 
-
 /**
  获取音频状态
  @param userID 用户ID
  @return 音频状态
  */
 - (AUDIO_STATUS)getAudioStatus:(NSString *)userID;
-
 
 /**
  设置外放状态
@@ -1585,20 +1666,17 @@ CRVSDK_EXPORT
  */
 - (BOOL)setSpeakerOut:(BOOL)speakerOut;
 
-
 /**
  获取外放状态
  @return 外放状态
  */
 - (BOOL)getSpeakerOut;
 
-
 /**
  设置扬声器是否静音
  @param bMute 扬声器是否静音
  */
 - (void)setSpeakerMute:(BOOL)bMute;
-
 
 /**
  查询扬声器是否静音
@@ -1636,10 +1714,10 @@ CRVSDK_EXPORT
 
 /**
  向sdk送入自定义音频采集数据
- @param pcmDat 音频帧数据
+ @param frm 音频帧数据，参考AudioFrame
  @return 错误码，CRVIDEOSDK_NOERR 代表调用成功
 */
-- (CRVIDEOSDK_ERR_DEF)pushCustomAudioDat:(NSData *)pcmDat;
+- (CRVIDEOSDK_ERR_DEF)pushCustomAudioDat:(AudioFrame *)frm;
 
 /**
  自定义音频渲染
@@ -1651,10 +1729,9 @@ CRVSDK_EXPORT
 
 /**
  从sdk获取音频数据用于自渲染
- @return pcmDat 音频帧数据
+ @return AudioFrame 音频帧数据
 */
-- (NSData *)pullCustomAudioDat;
-
+- (AudioFrame *)pullCustomAudioDat;
 
 // added by king 201710131139
 
@@ -1682,10 +1759,10 @@ CRVSDK_EXPORT
  */
 - (void)stopGetAudioPCM:(int)aSide;
 
-//设置音频订阅模式（可以在入会之前调用）
+// 设置音频订阅模式（可以在入会之前调用）
 - (void)setAudioSubscribeMode:(ASUBSCRIB_MODE)mode;
 
-//设置独立音频订阅列表，只对ASM_SEPARATE模式生效（可以在入会之前调用）
+// 设置独立音频订阅列表，只对ASM_SEPARATE模式生效（可以在入会之前调用）
 - (void)setAudioSubscribeListForSeparateMode:(ASUBSCRIB_LISTTYPE)type userIds:(NSArray<NSString *> *)userIds;
 
 /**
@@ -1704,7 +1781,7 @@ CRVSDK_EXPORT
 */
 - (bool)isEchoTesting;
 
-#pragma mark ----------------------------------------------- 视频接口
+#pragma mark----------------------------------------------- 视频接口
 /**
  设置视频配置信息
  @param cfg 视频配置信息
@@ -1712,16 +1789,15 @@ CRVSDK_EXPORT
  */
 - (BOOL)setVideoCfg:(VideoCfg *)cfg;
 
-
 /**
  获取视频配置信息
  @return 视频配置信息
  */
 - (VideoCfg *)getVideoCfg;
 
-- (BOOL)setVideoEffects:(VideoEffects*)effects;
+- (BOOL)setVideoEffects:(VideoEffects *)effects;
 
-- (VideoEffects*)getVideoEffects;
+- (VideoEffects *)getVideoEffects;
 
 /**
  获取指定用户视频状态
@@ -1730,13 +1806,11 @@ CRVSDK_EXPORT
  */
 - (VIDEO_STATUS)getVideoStatus:(NSString *)userID;
 
-
 /**
  打开本地视频
  @param userID 用户ID
  */
 - (void)openVideo:(NSString *)userID;
-
 
 /**
  关闭本地视频
@@ -1744,12 +1818,11 @@ CRVSDK_EXPORT
  */
 - (void)closeVideo:(NSString *)userID;
 
-
 /**
  设置视频订阅者
  @param videoIds 视频订阅者列表
  */
-- (void)watchVideos:(NSMutableArray <UsrVideoId *> *)videoIds;
+- (void)watchVideos:(NSMutableArray<UsrVideoId *> *)videoIds;
 
 /**
  获取自己或他人的图像数据
@@ -1766,15 +1839,14 @@ CRVSDK_EXPORT
  @param height 图像高度 -1时原用帧原始值
  @return 图像数据
  */
-- (VideoFrame*)getVideoImg2:(UsrVideoId*)userID fmt:(VIDEO_FORMAT)fmt width:(int)width height:(int)height;
+- (VideoFrame *)getVideoImg2:(UsrVideoId *)userID fmt:(VIDEO_FORMAT)fmt width:(int)width height:(int)height;
 
 /**
  设置/获取默认摄像头、多摄像头信息(自己videoIdList可以多个,远端只能一个)
  @param userId 用户ID
  @return 摄像头信息列表
  */
-- (NSMutableArray <UsrVideoInfo *> *)getAllVideoInfo:(NSString *)userId;
-
+- (NSMutableArray<UsrVideoInfo *> *)getAllVideoInfo:(NSString *)userId;
 
 /**
  设置默认摄像头
@@ -1783,7 +1855,6 @@ CRVSDK_EXPORT
  */
 - (void)setDefaultVideo:(NSString *)userID videoID:(short)videoID;
 
-
 /**
  获取默认摄像头
  @param userId 用户ID
@@ -1791,40 +1862,70 @@ CRVSDK_EXPORT
  */
 - (short)getDefaultVideo:(NSString *)userId;
 
+/**
+ 获取用户关联的多个视频设备ID列表
+ 
+ @param userID 用户ID
+ @return 包含多个摄像头ID的数组（NSNumber 包装的 int 类型）
+ */
+- (NSArray<NSNumber *> *)getMutiVideos:(NSString *)userID;
 
 /**
  获取视频订阅者
  @return 视频订阅者列表
  */
-- (NSMutableArray <UsrVideoId *> *)getWatchableVideos;
+- (NSMutableArray<UsrVideoId *> *)getWatchableVideos;
 
-//custom Cams
-- (int)createCustomVideoDev:(NSString*)camName pixFmt:(VIDEO_FORMAT)pixFmt width:(int)width height:(int)height extParams:(NSString*)extParams;
+// custom Cams
 
+/**
+ 创建自定义视频设备
+ @param camName 摄像头名称
+ @param pixFmt 像素格式
+ @param width 视频宽度
+ @param height 视频高度
+ @param extParams 扩展参数
+ @return 设备ID，返回-1表示创建失败
+ */
+- (int)createCustomVideoDev:(NSString *)camName pixFmt:(VIDEO_FORMAT)pixFmt width:(int)width height:(int)height extParams:(NSString *)extParams;
+
+/**
+ 输入自定义视频数据
+ @param devID 设备ID
+ @param data 视频数据
+ @param timeStamp 时间戳
+ */
+- (void)inputCustomVideoDat:(int)devID data:(NSData *)data timeStamp:(int)timeStamp;
+
+/**
+ 销毁自定义视频设备
+ @param devID 设备ID
+ */
 - (void)destroyCustomVideoDev:(int)devID;
 
-- (void)inputCustomVideoDat:(int)devID data:(NSData*)data timeStamp:(int)timeStamp;
-
-- (int)createScreenCamDev:(NSString*)camName  monitor:(NSString *)monitor;
-
-- (bool)updateScreenCamDev:(int)devID tmonitor:(NSString *)monitor;
-
+- (int)createScreenCamDev:(NSString *)camName jsonParam:(NSString *)jsonParam;
+- (bool)updateScreenCamDev:(int)devID jsonParam:(NSString *)jsonParam;
 - (void)destroyScreenCamDev:(int)devID;
 
 // 获取摄像头流信息
+
+/**
+ 获取摄像头流信息
+ @param cam 用户视频ID信息
+ @return 流信息对象
+ */
 - (StreamInfo *)getVideoStreamInfo:(UsrVideoId *)cam;
 
 #pragma mark - 美颜
 
-//美颜(初始化插件及资源）
+// 美颜(初始化插件及资源）
 - (CRVIDEOSDK_ERR_DEF)startBeauty:(NSString *)initParams;
 - (BOOL)isBeautyStarted;
-//配置美颜效果
+// 配置美颜效果
 - (CRVIDEOSDK_ERR_DEF)updateBeautyParams:(NSString *)params;
 - (NSString *)getBeautyParams;
-//停止美颜功能、释放美颜插件及资源
+// 停止美颜功能、释放美颜插件及资源
 - (void)stopBeauty;
-
 
 #pragma mark - 虚拟背景
 
@@ -1859,7 +1960,7 @@ CRVSDK_EXPORT
 */
 - (void)stopVirtualBackground;
 
-#pragma mark ----------------------------------------------- 屏幕共享接口
+#pragma mark----------------------------------------------- 屏幕共享接口
 /**
  屏幕共享是否已开始
  @return 是否已开始
@@ -1879,52 +1980,51 @@ CRVSDK_EXPORT
  */
 - (UIImage *)getShareScreenDecodeImg;
 
-- (UIImage*)getSharerSrcPic;
+- (UIImage *)getSharerSrcPic;
 
-//设置屏幕共享参数
+// 设置屏幕共享参数
 - (void)setScreenShareCfg:(ScreenShareCfg *)cfg;
 
-//获取屏幕共享的参数
-- (ScreenShareCfg*)getScreenShareCfg;
+// 获取屏幕共享的参数
+- (ScreenShareCfg *)getScreenShareCfg;
 
 - (CGRect)getShareRect;
 
-//发起屏幕共享
+// 发起屏幕共享
 - (void)startScreenShare;
 
-//停止取消屏幕共享
+// 停止/取消屏幕共享
 - (void)stopScreenShare;
 
 - (void)startScreenMark;
 
 - (void)stopScreenMark;
 
-//赋予控制权限
-- (void)giveCtrlRight:(NSString*)userId;
-//收回控制权限
-- (void)releaseCtrlRight:(NSString*)userId;
+// 赋予控制权限
+- (void)giveCtrlRight:(NSString *)userId;
+// 收回控制权限
+- (void)releaseCtrlRight:(NSString *)userId;
 
 - (CGPoint)parseToScreenPoint:(CGPoint)point;
 
-- (void)setCustomizeCatchScreen:(BOOL)bCustomize;//设置是否自定义抓屏
+- (void)setCustomizeCatchScreen:(BOOL)bCustomize; // 设置是否自定义抓屏
 
 - (BOOL)isCustomizeCatchScreen;
 
-- (void)setCustomizeScreenImg:(NSData*)yuvDat datLenght:(int)datLenght width:(int)width height:(int)height orientation:(YWOrientation)orientation;
+- (void)setCustomizeScreenImg:(NSData *)yuvDat datLenght:(int)datLenght width:(int)width height:(int)height orientation:(YWOrientation)orientation;
 
-#pragma mark ----------------------------------------------- IM接口
+#pragma mark----------------------------------------------- IM接口
 
 - (void)sendMeetingCustomMsg:(NSString *)text cookie:(NSString *)cookie;
 
-#pragma mark ----------------------------------------------- 录制接口
+#pragma mark----------------------------------------------- 录制接口
 // added by king 20170801
 
 /**
  设置录制设备
  @param videoIDs 录制设备列表
  */
-- (void)setRecordVideos:(NSArray <RecContentItem *> *)videoIDs;
-
+- (void)setRecordVideos:(NSArray<RecContentItem *> *)videoIDs;
 
 /**
  开始录制
@@ -1932,7 +2032,6 @@ CRVSDK_EXPORT
  @return 录制开始是否成功
  */
 - (BOOL)startRecording:(RecCfg *)cfg;
-
 
 /**
  停止录制
@@ -1945,13 +2044,11 @@ CRVSDK_EXPORT
  */
 - (int)recordFileSize;
 
-
 /**
  获取录制时间
  @return 录制时间
  */
 - (int)recordDuration;
-
 
 /**
  设置录制文件是否加密
@@ -1959,49 +2056,101 @@ CRVSDK_EXPORT
  */
 - (void)setRecordFileEncrypt:(BOOL)encrypt;
 
-
 /**********录制新接口**********/
-- (CRVIDEOSDK_ERR_DEF)createLocMixer:(NSString*)mixerID  cfg:(MixerCfg*)cfg content:(MixerContent*)content;
-- (CRVIDEOSDK_ERR_DEF)updateLocMixerContent:(NSString*)mixerID content:(MixerContent*)content;
-- (void)destroyLocMixer:(NSString*)mixerID;
-- (MIXER_STATE)getLocMixerState:(NSString*)mixerID;
-- (CRVIDEOSDK_ERR_DEF)addLocMixer:(NSString*)mixerID outputs:(MixerOutput*)outputs;
-- (void)rmLocMixerOutput:(NSString*)mixerID  nameOrUrls:(NSArray<NSString*>*)nameOrUrls;
 
-//云端录制
-- (CRVIDEOSDK_ERR_DEF)startSvrMixer:(NSMutableDictionary<NSString*,MixerCfg*>*)cfgs contents:(NSMutableDictionary<NSString*,MixerContent*>*)contents outputs:(NSMutableDictionary<NSString*,MixerOutput*>*)outputs DEPRECATED_MSG_ATTRIBUTE("use createCloudMixer: instead");
-- (CRVIDEOSDK_ERR_DEF)updateSvrMixerContent:(NSMutableDictionary<NSString*,MixerContent*>*)contents DEPRECATED_MSG_ATTRIBUTE("use updateCloudMixerContent:cfg instead");
+// 本地录制
+/**
+ 创建本地混流器
+ @param mixerID 混流器ID
+ @param cfg 混流器配置
+ @param content 混流内容配置
+ @return SDK错误码
+ */
+- (CRVIDEOSDK_ERR_DEF)createLocMixer:(NSString *)mixerID cfg:(MixerCfg *)cfg content:(MixerContent *)content;
+
+/**
+ 更新本地混流器内容
+ @param mixerID 混流器ID
+ @param content 混流内容配置
+ @return SDK错误码
+ */
+- (CRVIDEOSDK_ERR_DEF)updateLocMixerContent:(NSString *)mixerID content:(MixerContent *)content;
+
+/**
+ 销毁本地混流器
+ @param mixerID 混流器ID
+ */
+- (void)destroyLocMixer:(NSString *)mixerID;
+
+/**
+ 获取本地混流器状态
+ @param mixerID 混流器ID
+ @return 混流器状态
+ */
+- (MIXER_STATE)getLocMixerState:(NSString *)mixerID;
+
+/**
+ 添加本地混流器输出
+ @param mixerID 混流器ID
+ @param outputs 输出配置
+ @return SDK错误码
+ */
+- (CRVIDEOSDK_ERR_DEF)addLocMixer:(NSString *)mixerID outputs:(MixerOutput *)outputs;
+
+/**
+ 移除本地混流器输出
+ @param mixerID 混流器ID
+ @param nameOrUrls 输出名称或URL列表
+ */
+- (void)rmLocMixerOutput:(NSString *)mixerID nameOrUrls:(NSArray<NSString *> *)nameOrUrls;
+
+// 云端录制(已废弃)
+- (CRVIDEOSDK_ERR_DEF)startSvrMixer:(NSMutableDictionary<NSString *, MixerCfg *> *)cfgs contents:(NSMutableDictionary<NSString *, MixerContent *> *)contents outputs:(NSMutableDictionary<NSString *, MixerOutput *> *)outputs DEPRECATED_MSG_ATTRIBUTE("use createCloudMixer: instead");
+- (CRVIDEOSDK_ERR_DEF)updateSvrMixerContent:(NSMutableDictionary<NSString *, MixerContent *> *)contents DEPRECATED_MSG_ATTRIBUTE("use updateCloudMixerContent:cfg instead");
 - (void)stopSvrMixer DEPRECATED_MSG_ATTRIBUTE("use destroyCloudMixer: instead");
 - (MIXER_STATE)getSvrMixerState DEPRECATED_MSG_ATTRIBUTE("use getCloudMixerInfo: instead");
 
-- (CRVIDEOSDK_ERR_DEF)startSvrMixerJson:(NSString*)cfgs contents:(NSString*)contents outputs:(NSString*)outputs DEPRECATED_MSG_ATTRIBUTE("use createCloudMixer: instead");
-- (CRVIDEOSDK_ERR_DEF)updateSvrMixerContentJson:(NSString*)contents DEPRECATED_MSG_ATTRIBUTE("use updateCloudMixerContent:cfg instead");
+- (CRVIDEOSDK_ERR_DEF)startSvrMixerJson:(NSString *)cfgs contents:(NSString *)contents outputs:(NSString *)outputs DEPRECATED_MSG_ATTRIBUTE("use createCloudMixer: instead");
+- (CRVIDEOSDK_ERR_DEF)updateSvrMixerContentJson:(NSString *)contents DEPRECATED_MSG_ATTRIBUTE("use updateCloudMixerContent:cfg instead");
 
 /************ 新云端录制接口 ************/
 
 /// 创建云端录制
-/// - Parameter cfg: 服务器混图内容配置
-- (NSString *)createCloudMixer:(NSString *)cfg;
+/// @param idInMeeting 会议内唯一标识，长度0~36，支持：字母、数字、下划线、横杠
+/// @param cfg 服务器混图配置，json格式字符串，参见文档 CloudMixerCfgObj
+/// @return 混图器ID，内容为：会议ID_idInMeeting, 可用于后续更新或销毁操作
+/// @note 可以开启多个云端混图器，具体个数和企业购买的授权相关；
+///       开启后房间内所有人将收到 cloudMixerStateChanged 通知进入 MIXER_STARTING 状态；
+///       启动完成并进入录制或推流状态时，收到 cloudMixerStateChanged 通知进入 MIXER_RUNNING 状态；
+///       进入 MIXER_STARTING 状态后可通过 updateCloudMixerContent 更新内容；
+///       若启动过程遇到异常，将收到 createCloudMixerFailed 回调；
+///       混图器在工作中遇到异常而停止时，收到 cloudMixerStateChanged 通知进入 MIXER_NULL 并携带错误原因
+- (NSString *)createCloudMixer:(NSString *)idInMeeting cfg:(NSString *)cfg;
 
 /// 更新云端录制内容
-/// - Parameters:
-///   - mixerID: 创建云端录制所得的ID
-///   - cfg: 服务器混图内容配置
+/// @param mixerID 创建云端录制所得的混图器ID
+/// @param cfg 混图器内容配置，json格式字符串，参见文档 CloudMixerCfgObj
+/// @return SDK错误码
+/// @note 只能更新内容和布局，不能更改混图器规格、输出目标；
+///       更新时房间内所有人都将收到 cloudMixerInfoChanged 通知
 - (CRVIDEOSDK_ERR_DEF)updateCloudMixerContent:(NSString *)mixerID cfg:(NSString *)cfg;
 
 /// 销毁指定云端录制
-/// - Parameter mixerID: 创建云端录制所得的ID
+/// @param mixerID 创建云端录制所得的混图器ID
+/// @note 调用者将收到 cloudMixerStateChanged 通知进入 MIXER_STOPPING 状态；
+///       停止完成后，房间内所有人都将收到 cloudMixerStateChanged 通知进入 MIXER_NULL 状态
 - (void)destroyCloudMixer:(NSString *)mixerID;
 
 /// 查询指定云端录制的信息
-/// - Parameter mixerID: 创建云端录制所得的ID
+/// @param mixerID 创建云端录制所得的混图器ID
+/// @return json格式字符串，包含混图器详细信息，参见 CloudMixerInfo
 - (NSString *)getCloudMixerInfo:(NSString *)mixerID;
 
 /// 查询当前所有的云端录制信息
+/// @return json格式字符串，包含所有混图器信息列表，参见 CloudMixerInfoList
 - (NSString *)getAllCloudMixerInfo;
 
-
-#pragma mark ----------------------------------------------- 云端录制接口
+#pragma mark----------------------------------------------- 云端录制接口
 // added by king 20180327
 
 /**
@@ -2009,20 +2158,19 @@ CRVSDK_EXPORT
  @param cfg 云端录制配置信息
  @param videoIDs 云端录制内容列表
  */
-- (void)startSvrRecording:(RecCfg *)cfg contents:(NSArray <RecContentItem *> *)videoIDs;
+- (void)startSvrRecording:(RecCfg *)cfg contents:(NSArray<RecContentItem *> *)videoIDs;
 
 /**
  设置云端录制内容
  @param videoIDs 云端录制内容列表
  */
-- (void)updateSvrRecordContents:(NSArray <RecContentItem *> *)videoIDs;
+- (void)updateSvrRecordContents:(NSArray<RecContentItem *> *)videoIDs;
 
 /**
  设置云端录制内容
  @param videoIDs 云端录制内容列表 老接口
  */
-- (void)setSvrRecVideos:(NSArray <RecContentItem *> *)videoIDs;
-
+- (void)setSvrRecVideos:(NSArray<RecContentItem *> *)videoIDs;
 
 /**
  停止云端录制
@@ -2035,8 +2183,7 @@ CRVSDK_EXPORT
  */
 - (MIXER_STATE)getSvrRecordState;
 
-
-#pragma mark ----------------------------------------------- 影音接口
+#pragma mark----------------------------------------------- 影音接口
 
 /**
  获取影音文件信息
@@ -2044,14 +2191,12 @@ CRVSDK_EXPORT
  */
 - (MediaInfo *)getMediaInfo;
 
-
 /**
  获取影音图像信息
  @param userId 用户ID
  @return 影音图像信息
  */
 - (MediaDataFrame *)getMediaImg:(NSString *)userId;
-
 
 // added by king 20170818
 
@@ -2061,8 +2206,12 @@ CRVSDK_EXPORT
  @return 配置是否成功
  */
 - (BOOL)setMediaCfg:(VideoCfg *)cfg;
-- (VideoCfg *)getMediaCfg;
 
+/**
+ 获取影音共享配置
+ @return 当前影音共享配置
+ */
+- (VideoCfg *)getMediaCfg;
 
 /**
  开始播放影音(有的音乐文件没有图像,可显示配置的图像)
@@ -2072,12 +2221,10 @@ CRVSDK_EXPORT
  */
 - (void)startPlayMedia:(NSString *)filename bLocPlay:(int)bLocPlay bPauseWhenFinished:(int)bPauseWhenFinished;
 
-
 /**
  停止播放影音
  */
 - (void)stopPlayMedia;
-
 
 /**
  暂停播放影音
@@ -2085,20 +2232,17 @@ CRVSDK_EXPORT
  */
 - (void)pausePlayMedia:(BOOL)bPause;
 
-
 /**
  设置播放位置
  @param pts 位置
  */
 - (void)setPlayPos:(int)pts;
 
-
 /**
  获取应用的媒体路径下所有文件
  @return 媒体路径下所有文件
  */
-- (NSArray <NSString *> *)getAllFilesInMediaPath;
-
+- (NSArray<NSString *> *)getAllFilesInMediaPath;
 
 /**
  配置影音共享的声音大小
@@ -2107,7 +2251,7 @@ CRVSDK_EXPORT
 - (void)setMediaVolume:(int)level;
 - (int)getMediaVolume;
 
-#pragma mark ----------------------------------------------- 标注
+#pragma mark----------------------------------------------- 标注
 /**
  屏幕共享是否允许其他人标注
  @return YES/NO
@@ -2136,7 +2280,7 @@ CRVSDK_EXPORT
  */
 - (void)clearAllMarks;
 
-//扩展接口（带V4是一套接口。跟不带V4不互通）
+// 扩展接口（带V4是一套接口。跟不带V4不互通）
 - (void)delMarkData:(NSArray<NSString *> *)data;
 
 #pragma mark - ----------------------------------------------- 白板
@@ -2168,7 +2312,6 @@ CRVSDK_EXPORT
 /// @param exInfo 白板扩展信息
 - (void)updateBoardExInfo:(NSString *)boardID exInfo:(NSString *)exInfo;
 
-
 /// 获取白板信息
 /// @param boardID 白板ID
 - (BoardInfo *)getBoardInfo:(NSString *)boardID;
@@ -2180,46 +2323,266 @@ CRVSDK_EXPORT
 /// @param boardID 白板ID
 - (void)setCurrentBoard:(NSString *)boardID;
 
-#pragma mark ----------------------------------------------- 指定视频设备参数控制disabled属性
-- (void)setLocVideoAttributes:(int)videoID attributes:(CamAttribute*)attributes;
-- (CamAttribute*)getLocVideoAttributes:(int)videoID;
+#pragma mark----------------------------------------------- 指定视频设备参数控制
 
+/**
+ 设置本地视频设备属性
+ @param videoID 视频设备ID
+ @param attributes 摄像头属性参数
+ */
+- (void)setLocVideoAttributes:(int)videoID attributes:(CamAttribute *)attributes;
 
-#pragma mark ----------------------------------------------- 会议属性 用户属性
-//会议属性
+/**
+ 获取本地视频设备属性
+ @param videoID 视频设备ID
+ @return 摄像头属性参数
+ */
+- (CamAttribute *)getLocVideoAttributes:(int)videoID;
+
+#pragma mark----------------------------------------------- 会议属性 用户属性
+
+// 会议属性
+/**
+ 获取会议全部属性
+ @param cookie 用户自定义数据
+ */
 - (void)getMeetingAllAttrs:(NSString *)cookie;
 
-- (void)getMeetingAttrs:(NSArray<NSString *> *) keys cookie:(NSString *)cookie;
-//全部)重置
-- (void)setMeetingAttrs:(NSMutableDictionary *)attrs options:(NSMutableDictionary *)options cookie:(NSString *)cookie;
-//添加)或更新
-- (void)addOrUpdateMeetingAttrs:(NSMutableDictionary *)attrs options:(NSMutableDictionary *)options cookie:(NSString *)cookie;
-//删除
-- (void)delMeetingAttrs:(NSArray<NSString *> *)keys options:(NSMutableDictionary *)options cookie:(NSString *)cookie;
-//清空)
-- (void)clearMeetingAttrs:(NSMutableDictionary *)options cookie:(NSString *)cookie;
+/**
+ 获取会议指定属性
+ @param keys 属性键列表
+ @param cookie 用户自定义数据
+ */
+- (void)getMeetingAttrs:(NSArray<NSString *> *)keys cookie:(NSString *)cookie;
 
-//获取)指定用户的所有属性（一次最大只能获取50人的属性）
+/**
+ 获取会议指定属性（JSON 字符串版）
+ @param keysJson 属性键列表，JSON 数组字符串，如 @"[\"key1\",\"key2\"]"
+ @param cookie 用户自定义数据
+ @note 对应 getMeetingAttrs:cookie:
+ */
+- (void)getMeetingAttrsWithKeysJson:(NSString *)keysJson
+                             cookie:(NSString *)cookie;
+
+/**
+ 重置会议属性（全部重置）
+ @param attrs 会议属性字典，格式参见文档 AttrObjs
+ @param options 操作选项，格式参见文档 MeetingAttrOptions
+ @param cookie 用户自定义数据
+ */
+- (void)setMeetingAttrs:(NSDictionary *)attrs options:(NSDictionary *)options cookie:(NSString *)cookie;
+
+/**
+ 重置会议属性（全部重置，JSON 字符串版）
+ @param attrsJson 会议属性字典，JSON 对象字符串，格式参见文档 AttrObjs
+ @param optionsJson 操作选项，JSON 对象字符串，格式参见文档 MeetingAttrOptions；可传 @"{}"
+ @param cookie 用户自定义数据
+ @note 对应 setMeetingAttrs:options:cookie:
+ */
+- (void)setMeetingAttrsWithAttrsJson:(NSString *)attrsJson
+                         optionsJson:(NSString *)optionsJson
+                              cookie:(NSString *)cookie;
+
+/**
+ 添加或更新会议属性
+ @param attrs 会议属性字典，格式参见文档 AttrObjs
+ @param options 操作选项，格式参见文档 MeetingAttrOptions
+ @param cookie 用户自定义数据
+ */
+- (void)addOrUpdateMeetingAttrs:(NSDictionary *)attrs options:(NSDictionary *)options cookie:(NSString *)cookie;
+
+/**
+ 添加或更新会议属性（JSON 字符串版）
+ @param attrsJson 会议属性字典，JSON 对象字符串，格式参见文档 AttrObjs
+ @param optionsJson 操作选项，JSON 对象字符串，格式参见文档 MeetingAttrOptions；可传 @"{}"
+ @param cookie 用户自定义数据
+ @note 对应 addOrUpdateMeetingAttrs:options:cookie:
+ */
+- (void)addOrUpdateMeetingAttrsWithAttrsJson:(NSString *)attrsJson
+                                 optionsJson:(NSString *)optionsJson
+                                      cookie:(NSString *)cookie;
+
+/**
+ 删除会议属性
+ @param keys 属性键列表
+ @param options 操作选项，格式参见文档 MeetingAttrOptions
+ @param cookie 用户自定义数据
+ */
+- (void)delMeetingAttrs:(NSArray<NSString *> *)keys options:(NSDictionary *)options cookie:(NSString *)cookie;
+
+/**
+ 删除会议属性（JSON 字符串版）
+ @param keysJson 属性键列表，JSON 数组字符串，如 @"[\"key1\",\"key2\"]"
+ @param optionsJson 操作选项，JSON 对象字符串，格式参见文档 MeetingAttrOptions；可传 @"{}"
+ @param cookie 用户自定义数据
+ @note 对应 delMeetingAttrs:options:cookie:
+ */
+- (void)delMeetingAttrsWithKeysJson:(NSString *)keysJson
+                        optionsJson:(NSString *)optionsJson
+                             cookie:(NSString *)cookie;
+
+/**
+ 清空会议属性
+ @param options 操作选项，格式参见文档 MeetingAttrOptions
+ @param cookie 用户自定义数据
+ */
+- (void)clearMeetingAttrs:(NSDictionary *)options cookie:(NSString *)cookie;
+
+/**
+ 清空会议属性（JSON 字符串版）
+ @param optionsJson 操作选项，JSON 对象字符串，格式参见文档 MeetingAttrOptions；可传 @"{}"
+ @param cookie 用户自定义数据
+ @note 对应 clearMeetingAttrs:cookie:
+ */
+- (void)clearMeetingAttrsWithOptionsJson:(NSString *)optionsJson
+                                  cookie:(NSString *)cookie;
+
+/**
+ 获取指定用户的属性
+ @param uids 用户ID列表（一次最大只能获取50人的属性）
+ @param keys 属性键列表
+ @param cookie 用户自定义数据
+ */
 - (void)getUserAttrs:(NSArray<NSString *> *)uids keys:(NSArray<NSString *> *)keys cookie:(NSString *)cookie;
-//重置)指定用户的属性(用户之前的属性将被清空)
-- (void)setUserAttrs:(NSString *)uid attrs:(NSMutableDictionary *)attrs options:(NSMutableDictionary *)options cookie:(NSString *)cookie;
-//添加)或更新指定用户的属性
-- (void)addOrUpdateUserAttrs:(NSString *)uid attrs:(NSMutableDictionary *)attrs options:(NSMutableDictionary *)options cookie:(NSString *)cookie;
-//删除)指定用户的属性
-- (void)delUserAttrs:(NSString *)uid keys:(NSArray<NSString *> *)keys options:(NSMutableDictionary *)options cookie:(NSString *)cookie;
-//清空)指定用户的属性
-- (void)clearAllUserAttrs:(NSMutableDictionary *)options cookie:(NSString *)cookie;
-- (void)clearUserAttrs:(NSString *)uID options:(NSMutableDictionary *)options cookie:(NSString *)cookie;
 
+/**
+ 获取指定用户的属性（JSON 字符串版）
+ @param uidsJson 用户ID列表，JSON 数组字符串，一次最大只能获取50人的属性
+ @param keysJson 属性键列表，JSON 数组字符串，如 @"[\"key1\",\"key2\"]"
+ @param cookie 用户自定义数据
+ @note 对应 getUserAttrs:keys:cookie:
+ */
+- (void)getUserAttrsWithUidsJson:(NSString *)uidsJson
+                        keysJson:(NSString *)keysJson
+                          cookie:(NSString *)cookie;
 
+/**
+ 重置指定用户的属性（用户之前的属性将被清空）
+ @param uid 用户ID
+ @param attrs 用户属性字典，格式参见文档 UsrAttrObjs
+ @param options 操作选项，格式参见文档 MeetingAttrOptions
+ @param cookie 用户自定义数据
+ */
+- (void)setUserAttrs:(NSString *)uid attrs:(NSDictionary *)attrs options:(NSDictionary *)options cookie:(NSString *)cookie;
+
+/**
+ 重置指定用户的属性（用户之前的属性将被清空，JSON 字符串版）
+ @param uid 用户ID
+ @param attrsJson 用户属性字典，JSON 对象字符串，格式参见文档 UsrAttrObjs
+ @param optionsJson 操作选项，JSON 对象字符串，格式参见文档 MeetingAttrOptions；可传 @"{}"
+ @param cookie 用户自定义数据
+ @note 对应 setUserAttrs:attrs:options:cookie:
+ */
+- (void)setUserAttrsWithUid:(NSString *)uid
+                  attrsJson:(NSString *)attrsJson
+                optionsJson:(NSString *)optionsJson
+                     cookie:(NSString *)cookie;
+
+/**
+ 添加或更新指定用户的属性
+ @param uid 用户ID
+ @param attrs 用户属性字典，格式参见文档 UsrAttrObjs
+ @param options 操作选项，格式参见文档 MeetingAttrOptions
+ @param cookie 用户自定义数据
+ */
+- (void)addOrUpdateUserAttrs:(NSString *)uid attrs:(NSDictionary *)attrs options:(NSDictionary *)options cookie:(NSString *)cookie;
+
+/**
+ 添加或更新指定用户的属性（JSON 字符串版）
+ @param uid 用户ID
+ @param attrsJson 用户属性字典，JSON 对象字符串，格式参见文档 UsrAttrObjs
+ @param optionsJson 操作选项，JSON 对象字符串，格式参见文档 MeetingAttrOptions；可传 @"{}"
+ @param cookie 用户自定义数据
+ @note 对应 addOrUpdateUserAttrs:attrs:options:cookie:
+ */
+- (void)addOrUpdateUserAttrsWithUid:(NSString *)uid
+                          attrsJson:(NSString *)attrsJson
+                        optionsJson:(NSString *)optionsJson
+                             cookie:(NSString *)cookie;
+
+/**
+ 删除指定用户的属性
+ @param uid 用户ID
+ @param keys 属性键列表
+ @param options 操作选项，格式参见文档 MeetingAttrOptions
+ @param cookie 用户自定义数据
+ */
+- (void)delUserAttrs:(NSString *)uid keys:(NSArray<NSString *> *)keys options:(NSDictionary *)options cookie:(NSString *)cookie;
+
+/**
+ 删除指定用户的属性（JSON 字符串版）
+ @param uid 用户ID
+ @param keysJson 属性键列表，JSON 数组字符串，如 @"[\"key1\",\"key2\"]"
+ @param optionsJson 操作选项，JSON 对象字符串，格式参见文档 MeetingAttrOptions；可传 @"{}"
+ @param cookie 用户自定义数据
+ @note 对应 delUserAttrs:keys:options:cookie:
+ */
+- (void)delUserAttrsWithUid:(NSString *)uid
+                   keysJson:(NSString *)keysJson
+                optionsJson:(NSString *)optionsJson
+                     cookie:(NSString *)cookie;
+
+/**
+ 清空所有用户的属性
+ @param options 操作选项，格式参见文档 MeetingAttrOptions
+ @param cookie 用户自定义数据
+ */
+- (void)clearAllUserAttrs:(NSDictionary *)options cookie:(NSString *)cookie;
+
+/**
+ 清空所有用户的属性（JSON 字符串版）
+ @param optionsJson 操作选项，JSON 对象字符串，格式参见文档 MeetingAttrOptions；可传 @"{}"
+ @param cookie 用户自定义数据
+ @note 对应 clearAllUserAttrs:cookie:
+ */
+- (void)clearAllUserAttrsWithOptionsJson:(NSString *)optionsJson
+                                  cookie:(NSString *)cookie;
+
+/**
+ 清空指定用户的属性
+ @param uID 用户ID
+ @param options 操作选项，格式参见文档 MeetingAttrOptions
+ @param cookie 用户自定义数据
+ */
+- (void)clearUserAttrs:(NSString *)uID options:(NSDictionary *)options cookie:(NSString *)cookie;
+
+/**
+ 清空指定用户的属性（JSON 字符串版）
+ @param uID 用户ID
+ @param optionsJson 操作选项，JSON 对象字符串，格式参见文档 MeetingAttrOptions；可传 @"{}"
+ @param cookie 用户自定义数据
+ @note 对应 clearUserAttrs:options:cookie:
+ */
+- (void)clearUserAttrsWithUid:(NSString *)uID
+                  optionsJson:(NSString *)optionsJson
+                       cookie:(NSString *)cookie;
+
+/**
+ 设置视频模糊效果
+ @param blur 是否开启模糊效果（YES:开启，NO:关闭）
+ */
 - (void)setVideoBlur:(BOOL)blur;
+
+/**
+ 获取视频模糊效果状态
+ @return 是否开启模糊效果（YES:开启，NO:关闭）
+ */
 - (BOOL)getVideoBlur;
+
+/**
+ 设置视频装饰框
+ @param image 装饰框图片
+ */
 - (void)setVideoDressFrame:(UIImage *)image;
+
+/**
+ 是否已开启视频装饰
+ @return 是否已开启装饰（YES:已开启，NO:未开启）
+ */
 - (BOOL)hasStartDress;
 
 @end
 
 NS_ASSUME_NONNULL_END
 
-#endif  // __RTCMEETING_H__
-
+#endif // __RTCMEETING_H__

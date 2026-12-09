@@ -78,6 +78,11 @@ typedef enum
     CRVIDEOSDK_ERR_NOANSWER,              //对方无应答
     CRVIDEOSDK_ERR_USER_NOT_FOUND,        //用户不存在
     CRVIDEOSDK_ERR_REFUSE,                //对方拒接
+    CRVIDEOSDK_MSVR_ERR,                  //媒体网关服务异常
+    CRVIDEOSDK_MSVR_CONN_ERR,             //媒体网关信令连接失败
+    CRVIDEOSDK_MSVR_STREAM_ERR,           //媒体网关媒体连接失败
+    CRVIDEOSDK_CALL_UNKNOWN_ERR,          //呼叫失败（未知错误）
+    CRVIDEOSDK_PEER_LOGOUT,               //呼叫过程中对方已登出/被踢下线
 
     //会话业务错误
     CRVIDEOSDK_MEETNOTEXIST=800,          //会议不存在或已结束
@@ -98,7 +103,11 @@ typedef enum
 	CRVIDEOSDK_DEV_NOTEXIST,			  //设备不存在
 	CRVIDEOSDK_MIC_OPENTOOMUCH,			  //开麦达到上限
 	CRVIDEOSDK_NOT_INMEETING,			  //还没有入会
-
+    CRVIDEOSDK_REPEAT_FAIL,               //数据重复 或 功能重复开启失败
+    CRVIDEOSDK_MEMBEROVERFLOW_LIVE,       //直播观众用户数量已满（购买的直播观众用户不够)
+    CRVIDEOSDK_MEMBEROVERFLOW_SIP,        //sip用户数量已满（购买的sip用户数不够)
+    CRVIDEOSDK_MEMBEROVERFLOW_IPC,        //ipc用户数量已满（购买的ipc用户数不够)
+    CRVIDEOSDK_USR_HAS_NORIGHT,           //用户没有权限
 
     //录制错误
     CRVIDEOSDK_CATCH_SCREEN_ERR = 900,		//抓屏失败
@@ -109,8 +118,11 @@ typedef enum
 	CRVIDEOSDK_FILE_ERR,					//录制文件操作出错
 	CRVIDEOSDK_RECORDSTARTED,				//录制已开启
 	CRVIDEOSDK_NOMORE_MCU,					//录制服务器资源不足
-	CRVIDEOSDK_SVRRECORD_SPACE_FULL,		//云端录像空间已满
-
+	CRVIDEOSDK_SVRRECORD_SPACE_FULL,		//云端录像空间已满（废弃）
+    CRVIDEOSDK_START_MCU_FAIL,              //启动录制服务失败
+    CRVIDEOSDK_PUSH_STREAM_FAIL,            //推流失败
+    CRVIDEOSDK_FILETRANS_ERR,               //文件转码失败
+    
 	//IM
 	CRVIDEOSDK_SENDFAIL = 1000,				//发送失败
 	CRVIDEOSDK_CONTAIN_SENSITIVEWORDS,		//有敏感词语
@@ -146,22 +158,58 @@ typedef enum
 	CRVIDEOSDK_NETDISK_TRANSFORMFAILED,		//文件转换失败
 	CRVIDEOSDK_NETDISK_NOSPACE,				//空间不足
 
+    CRVIDEOSDK_PLUGIN_INITFAILED = 1600,      //插件加载失败
+    CRVIDEOSDK_PLUGIN_NOTINIT,                //插件还未初始化
+    CRVIDEOSDK_PLUGIN_CREATEFAILED            //创建插件实例失败
     
     //web js定义， 2000~3000
 
 } CRVIDEOSDK_ERR_DEF;
 
+/*
+云端录制、直播输出事件
+*/
+typedef enum
+{
+    CRVIDEOSDK_EVT_OUTPUT_START = 1,    //输出开始
+    CRVIDEOSDK_EVT_OUTPUT_END = 2,        //输出结束
+    CRVIDEOSDK_EVT_OUTPUT_FAILED = 3,    //输出错误
+    CRVIDEOSDK_EVT_FILE_UPLOADING = 4,    //文件上传中
+    CRVIDEOSDK_EVT_FILE_UPLOADED = 5,    //文件上传完成
+    CRVIDEOSDK_EVT_FILE_UPLOADFAILED = 6,    //文件上传失败
+    CRVIDEOSDK_EVT_ALLFILE_FINISHED = 8,    //所有文件完成
+
+    //录制服务运行告警，均可能多次通知
+    CRVIDEOSDK_EVT_NOT_RECV_STREAM = 100,                //未接收到流数据
+    CRVIDEOSDK_EVT_PUSH_STREAM_FAILED,                    //推流失败
+    CRVIDEOSDK_EVT_MAKE_COVER_FAILED,                    //生成封面失败
+    CRVIDEOSDK_EVT_NETDISK_FILEALREADYEXISTS,            //录像文件已经上传
+    CRVIDEOSDK_EVT_MCU_RUN_TIMEOUT = 200,        //录制服务运行超时（超过12小时）
+    CRVIDEOSDK_EVT_MCU_SHAKEHAND_TIMEOUT,        //录制服务握手超时
+} CRVIDEOSDK_CLOUDMIXER_EVENT_TYPE;
 
 /*
 sdk日志等级
 */
 typedef enum
 {
-    CRVIDEOSDK_LOG_DEBUG = 0,
-    CRVIDEOSDK_LOG_INFO,
-    CRVIDEOSDK_LOG_WARN,
-    CRVIDEOSDK_LOG_ERR
-}CRVIDEOSDK_LOG_LEVEL;
+    SDK_LOG_LEVEL_TRACE = 0,
+    SDK_LOG_LEVEL_INFO, // 重要日志
+    SDK_LOG_LEVEL_WARN, // 警告日志
+    SDK_LOG_LEVEL_ERR, // 错误日志
+}SDK_LOG_LEVEL;
+
+/*
+信令和流媒体加密类型
+*/
+typedef enum
+{
+    CRVIDEOSDK_ENCRYPT_NONE = 0,                //不加密
+    CRVIDEOSDK_ENCRYPT_AES128GCM,                //AES 128 GCM
+    CRVIDEOSDK_ENCRYPT_SSL_AES128GCMSHA256,        //SSL AES 128 GCM，摘要SHA256
+    CRVIDEOSDK_ENCRYPT_SSL_AES256GCMSHA384,        //SSL AES 256 GCM，摘要SHA384
+    CRVIDEOSDK_ENCRYPT_SSL_SM4GCMSM3            //SSL SM4 GCM，摘要SM3 （国密）
+}CRVIDEOSDK_DATECRYPT_TYPE;
 
 /*
 用户登录状态
@@ -179,7 +227,8 @@ typedef enum
 typedef enum
 {
     CRVIDEOSDK_DROPPED_KICKOUT = 1,            //被他人请出会议
-    CRVIDEOSDK_DROPPED_BALANCELESS             //余额不足
+    CRVIDEOSDK_DROPPED_BALANCELESS,             //余额不足
+    CRVIDEOSDK_DROPPED_TOKENTIMEOUT,            //Token有效期结束
 }CRVIDEOSDK_MEETING_DROPPED_REASON;
 
 /*
@@ -366,6 +415,17 @@ typedef enum
     CRVIDEOSDK_RENDERMD_HIDDEN,        //等比缩放到完整覆盖窗口，超出区域图像被裁剪掉
     CRVIDEOSDK_RENDERMD_FILL        //缩放图像充满窗口（图像可能变形）
 }CRVIDEOSDK_RENDER_MODE;
+
+/*
+推送通知服务商类型
+*/
+typedef enum
+{
+    CRVIDEOSDK_PUSHNTF_NONE = 0,    //关闭推送通知功能
+    CRVIDEOSDK_PUSHNTF_CR = 0,        //自建
+    CRVIDEOSDK_PUSHNTF_JG,            //极光
+    CRVIDEOSDK_PUSHNTF_GT,            //个推
+}CRVIDEOSDK_PUSHNTF_TYPE;
 
 /* mouse events */
 #define NX_LMOUSEDOWN        1    /* left mouse-down event */

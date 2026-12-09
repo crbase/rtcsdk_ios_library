@@ -10,23 +10,23 @@
 		</data>
 		<key>Headers/RTCMeeting.h</key>
 		<data>
-		DjyGG7mGz5X13aR4oo9rOdikWTU=
+		hRMzERUWbe3pXZzaMaEl0INnX1k=
 		</data>
 		<key>Headers/RTCMgr.h</key>
 		<data>
-		IaMdzJ332GIOowjgIv18FT8+7AQ=
+		9N9H9EKmCxA+CDcWJK7/CFCxIvw=
 		</data>
 		<key>Headers/RTCQueue.h</key>
 		<data>
-		gIxkd5efkOmJvIXfdfoTvSiFB58=
+		+y6ZyVTD9sYCDLdHwFwCue7xOEg=
 		</data>
 		<key>Headers/RTCSDK.h</key>
 		<data>
-		DE2oBR/gwBUE9kcdf5xd/k8WdJQ=
+		6sUIAwCWMizz3pia8+n6cLTL0qE=
 		</data>
 		<key>Headers/RTCSDK_Def.h</key>
 		<data>
-		wUkEW4fdWUbVyZt1NmYlUfIgopA=
+		iT7aWZ+NoAKmwQ0fmJWaxgg3XII=
 		</data>
 		<key>Headers/RTCSDK_IOS.h</key>
 		<data>
@@ -34,7 +34,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		J+T/xygcQ2EOkIIGOCc1lc92otc=
+		RvYIjE62aEcPLhQ8TPpeuw3ItDg=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -62,55 +62,55 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			DjyGG7mGz5X13aR4oo9rOdikWTU=
+			hRMzERUWbe3pXZzaMaEl0INnX1k=
 			</data>
 			<key>hash2</key>
 			<data>
-			eCAXF/6KbDP2Cm6IeNbxuLPY9Hr+Taw16JGv4vPUIZk=
+			/VCYlXoa0ij44BdinjhUfKj3og5pILbOR7Tx/AIJNPU=
 			</data>
 		</dict>
 		<key>Headers/RTCMgr.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			IaMdzJ332GIOowjgIv18FT8+7AQ=
+			9N9H9EKmCxA+CDcWJK7/CFCxIvw=
 			</data>
 			<key>hash2</key>
 			<data>
-			QRskbCAASFeX8zdkvH6uAWCHw4pIm6GU+X3vk91lntA=
+			2ra0bOKiCkeumz4Vlhkz4hh8bflvACWUAo4RQ+gRARs=
 			</data>
 		</dict>
 		<key>Headers/RTCQueue.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			gIxkd5efkOmJvIXfdfoTvSiFB58=
+			+y6ZyVTD9sYCDLdHwFwCue7xOEg=
 			</data>
 			<key>hash2</key>
 			<data>
-			Owjxr8dKfCsp61w6AgnW9aBY5blPwc5jJLOB6uD1hIg=
+			zVS4t9tNCdXRl43uaQqh24J2t9YkpLqOyGOhQlxGMgY=
 			</data>
 		</dict>
 		<key>Headers/RTCSDK.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			DE2oBR/gwBUE9kcdf5xd/k8WdJQ=
+			6sUIAwCWMizz3pia8+n6cLTL0qE=
 			</data>
 			<key>hash2</key>
 			<data>
-			3JyTRJQk1PAaQEl/EIpWMmpk/rbmt+THat5lFTqzIh4=
+			S29qs4/MX0QzGITJFG+iEkkH+XBtoR21RPm4Noe7OiY=
 			</data>
 		</dict>
 		<key>Headers/RTCSDK_Def.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			wUkEW4fdWUbVyZt1NmYlUfIgopA=
+			iT7aWZ+NoAKmwQ0fmJWaxgg3XII=
 			</data>
 			<key>hash2</key>
 			<data>
-			AiJ6dB5k4QJ0MWvPnwbIKXjKEyTl4IEvC5o/vUf5VUw=
+			OomjE5u81aRx/BI3vTGtdKcoz6UjILsUzAp5BV2EKWo=
 			</data>
 		</dict>
 		<key>Headers/RTCSDK_IOS.h</key>

@@ -64,9 +64,10 @@ CRVSDK_EXPORT
 
 @protocol RTCQueueCallBack <NSObject>
 @optional
+
 /**
  初始化队列回调
- (初始化成功:errCode为VCALLSDK_NOERR)
+ (初始化成功:errCode 为 CRVIDEOSDK_NOERR)
  @param errCode 错误码
  @param cookie 用户自定义数据
  */
@@ -122,12 +123,18 @@ CRVSDK_EXPORT
 
 
 /**
- 拒绝/接受系统自动分配的用户回调
+ 接受系统自动分配的用户回调(坐席)
  @param errCode 错误码
  @param cookie 用户自定义数据
  */
-- (void)responseAssignUserRslt:(CRVIDEOSDK_ERR_DEF)errCode cookie:(NSString *)cookie;
+- (void)acceptAssignUserRslt:(CRVIDEOSDK_ERR_DEF)errCode cookie:(NSString *)cookie;
 
+/**
+ 拒绝系统自动分配的用户回调(坐席)
+ @param errCode 错误码
+ @param cookie 用户自定义数据
+ */
+- (void)rejectAssignUserRslt:(CRVIDEOSDK_ERR_DEF)errCode cookie:(NSString *)cookie;
 
 /**
  服务器自动安排客户
@@ -304,6 +311,14 @@ CRVSDK_EXPORT
  @param cookie 用户自定义数据
  */
 - (void)reqAssignUser:(NSString *)cookie;
+
+/**
+ 座席专用接口,免打扰状态下，请求分配一个客户
+ @param queID   队列ID
+ @param userID  用户ID
+ @param cookie  用户自定义数据
+ */
+- (void)reqAssignUser:(int)queID userID:(NSString *)userID cookie:(NSString *)cookie;
 
 @end
 
